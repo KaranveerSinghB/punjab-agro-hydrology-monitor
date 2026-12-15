@@ -22,3 +22,17 @@ An interactive, multi-sensor Google Earth Engine application and batch data pipe
 | **Crop Residue Fires** | `FIRMS` (`T21`) | 1 km (daily) | Maps cumulative active fire density across districts |
 | **Winter Aerosol Load** | `MODIS/061/MCD19A2_GRANULES` | 1 km (daily) | Quantifies Oct–Dec optical depth (`Optical_Depth_047`) via CSV batch export |
 | **District Boundaries** | `FAO/GAUL/2015/level2` | Vector | Enables sub-state spatial targeting across Punjab's districts |
+
+Methodological Limitations
+Spatial Granularity: GRACE Mascon solutions resolve broad regional mass changes (~300 km effective footprint) and require cross-validation with Central Ground Water Board (CGWB) observation wells for block-level aquifer management.
+
+Orbital Transition Gap: The linear segment between mid-2017 and mid-2018 reflects the hardware gap between the decommissioning of the original GRACE satellites and the commissioning of GRACE-FO.
+
+Cloud & Overpass Constraints: Optical aerosol retrievals (MODIS AOD) and thermal fire counts (FIRMS) under-sample episodes obscured by dense winter fog or occurring outside satellite overpass windows.
+
+Data Acknowledgments & Citations
+GRACE / GRACE-FO: GRACE land data are available at https://grace.jpl.nasa.gov, supported by the NASA MEaSUREs Program (Wiese et al., 2023, JPL RL06.1Mv03 / V04 Mascon).
+
+MODIS & FIRMS: NASA LP DAAC (MOD16A2, MOD13Q1, MCD19A2) and NASA LANCE FIRMS.
+
+Precipitation: Funk et al., The Climate Hazards Infrared Precipitation with Stations—a new environmental record for monitoring extremes, Scientific Data (UCSB CHIRPS).
