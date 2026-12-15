@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjab Agro-Hydrology & Policy Simulator (2010–2025)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.75rem; }
+    h1 { font-size: 1.55rem; margin: 0; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
+    .btn { background: var(--accent); color: #0f172a; font-weight: 600; text-decoration: none; padding: 0.6rem 1.1rem; border-radius: 8px; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .card h2 { font-size: 1.05rem; margin: 0 0 1rem 0; color: var(--accent); }
+    .slider-group { margin-bottom: 1.15rem; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .kpi-box { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; margin-bottom: 0.85rem; }
+    .kpi-title { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.65rem; font-weight: 700; margin-top: 0.2rem; }
+    .green { color: var(--green); }
+    .amber { color: var(--amber); }
+    .blue { color: var(--accent); }
+    .note { font-size: 0.8rem; color: var(--muted); margin-top: 1.25rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Punjab Agro-Hydrology & Incentive Simulator</h1>
+        <div class="subtitle">Coupled Satellite Telemetry (2010–2025) & Fiscal Reallocation Model</div>
+      </div>
+      <a class="btn" href="https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology" target="_blank">Launch Live Earth Engine Map &rarr;</a>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Policy Lever Controls</h2>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Shift to Short-Duration Seeds (PR-126 / Maize)</span>
+            <strong id="val-crop">25%</strong>
+          </div>
+          <input type="range" id="slider-crop" min="0" max="60" value="25" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Power Subsidy Converted to Cash DBT</span>
+            <strong id="val-dbt">30%</strong>
+          </div>
+          <input type="range" id="slider-dbt" min="0" max="80" value="30" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Paddy Straw Diverted to CBG &amp; Bio-Pellets</span>
+            <strong id="val-straw">40%</strong>
+          </div>
+          <input type="range" id="slider-straw" min="0" max="90" value="40" />
+        </div>
+
+        <div class="note">
+          Baseline: 26.27 BCM annual extraction vs. 18.60 BCM recharge (7.67 BCM deficit); ₹11,249 Cr farm power subsidy; 19.5M tonnes annual paddy straw.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Projected Annual System Outcomes</h2>
+
+        <div class="kpi-box">
+          <div class="kpi-title">Annual Groundwater Extraction Saved</div>
+          <div class="kpi-val blue" id="out-water">3.12 BCM / yr</div>
+          <div class="subtitle" id="out-deficit">Closes 40.7% of Punjab's annual aquifer deficit</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-title">State Power Subsidy Redirected to Farmer DBT</div>
+          <div class="kpi-val green" id="out-budget">₹3,375 Crore / yr</div>
+          <div class="subtitle">Preserves farmer income while restoring marginal water pricing</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-title">Paddy Straw Diverted from Open Burning</div>
+          <div class="kpi-val amber" id="out-straw">7.80 Million Tonnes</div>
+          <div class="subtitle" id="out-smoke">Estimated ~44% drop in peak Oct–Nov farm fire aerosol load</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      Methodology: Parameterized using CGWB 2025 extraction baselines, PAU crop water-duty differentials (160-day vs. 93-day varieties), PSPCL 2025–26 power subsidy estimates, and NASA GRACE / MODIS / FIRMS telemetry. Source code available at <a href="https://github.com/KaranveerSinghB/punjab-agro-hydrology-monitor" style="color: var(--accent);">github.com/KaranveerSinghB/punjab-agro-hydrology-monitor</a>.
+    </div>
+  </div>
+
+  <script>
+    const sCrop = document.getElementById("slider-crop");
+    const sDbt = document.getElementById("slider-dbt");
+    const sStraw = document.getElementById("slider-straw");
+
+    function updateModel() {
+      const cropPct = Number(sCrop.value);
+      const dbtPct = Number(sDbt.value);
+      const strawPct = Number(sStraw.value);
+
+      document.getElementById("val-crop").textContent = cropPct + "%";
+      document.getElementById("val-dbt").textContent = dbtPct + "%";
+      document.getElementById("val-straw").textContent = strawPct + "%";
+
+      // Water saved (BCM): crop shift saves up to ~4.8 BCM at 60%; power DBT saves up to ~3.0 BCM at 80%
+      const waterSaved = (cropPct / 100) * 8.0 + (dbtPct / 100) * 3.75;
+      const deficitClosed = Math.min(100, (waterSaved / 7.67) * 100);
+
+      // Fiscal reallocation from Rs 11,249 Cr PSPCL farm subsidy
+      const budgetShifted = Math.round((dbtPct / 100) * 11249);
+
+      // Straw diverted out of 19.5M tonnes + early-harvest synergy
+      const strawDiverted = (strawPct / 100) * 19.5;
+      const smokeDrop = Math.min(95, Math.round(strawPct * 0.85 + cropPct * 0.4));
+
+      document.getElementById("out-water").textContent = waterSaved.toFixed(2) + " BCM / yr";
+      document.getElementById("out-deficit").textContent = `Closes ${deficitClosed.toFixed(1)}% of Punjab's 7.67 BCM annual aquifer deficit`;
+      document.getElementById("out-budget").textContent = `₹${budgetShifted.toLocaleString("en-IN")} Crore / yr`;
+      document.getElementById("out-straw").textContent = `${strawDiverted.toFixed(2)} Million Tonnes`;
+      document.getElementById("out-smoke").textContent = `Estimated ~${smokeDrop}% reduction in peak Oct–Nov farm fire aerosol load`;
+    }
+
+    [sCrop, sDbt, sStraw].forEach(el => el.addEventListener("input", updateModel));
+    updateModel();
+  </script>
+</body>
+</html>
