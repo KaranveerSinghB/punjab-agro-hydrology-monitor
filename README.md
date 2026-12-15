@@ -1,8 +1,8 @@
 # Punjab Agro-Hydrology & Atmospheric Systems Monitor (2010–2025)
 
-[![Live App]](https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology)
+[![Launch Live App](https://img.shields.io/badge/Launch%20Live%20App-Google%20Earth%20Engine-4285F4?style=for-the-badge&logo=googleearthengine&logoColor=white)](https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology)
 
-[![Punjab Agro-Hydrology Monitor Preview](figures/app_preview.png)]
+[![Punjab Agro-Hydrology Monitor Preview](figures/app_preview.png)](https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology)
 
 ## Overview
 An interactive, multi-sensor Google Earth Engine application and batch data pipeline evaluating 16 years (2010–2025) of coupled hydrological, agronomic, and atmospheric dynamics across Punjab, India. Combining orbital remote sensing with institutional procurement and groundwater records, this tool isolates anthropogenic extraction and crop-residue burning from background climate variability.
