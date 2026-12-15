@@ -24,6 +24,7 @@ An interactive, multi-sensor Google Earth Engine application and batch data pipe
 | **District Boundaries** | `FAO/GAUL/2015/level2` | Vector | Enables sub-state spatial targeting across Punjab's districts |
 
 Methodological Limitations
+
 Spatial Granularity: GRACE Mascon solutions resolve broad regional mass changes (~300 km effective footprint) and require cross-validation with Central Ground Water Board (CGWB) observation wells for block-level aquifer management.
 
 Orbital Transition Gap: The linear segment between mid-2017 and mid-2018 reflects the hardware gap between the decommissioning of the original GRACE satellites and the commissioning of GRACE-FO.
