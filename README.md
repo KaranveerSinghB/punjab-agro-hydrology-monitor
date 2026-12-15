@@ -1,6 +1,9 @@
 # Punjab Agro-Hydrology & Atmospheric Systems Monitor (2010–2025)
 
-[![Launch Live App](https://img.shields.io/badge/Launch%20Live%20App-Google%20Earth%20Engine-4285F4?style=for-the-badge&logo=googleearthengine&logoColor=white)](https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology)
+
+[![Launch Live Earth Engine Map](https://img.shields.io/badge/Launch%20Live%20Map-Google%20Earth%20Engine-4285F4?style=for-the-badge&logo=googleearthengine&logoColor=white)](https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology)
+
+[![Launch Policy Simulator](https://img.shields.io/badge/Launch%20Policy%20Simulator-GitHub%20Pages-0EA5E9?style=for-the-badge&logo=github&logoColor=white)](https://karanveersinghb.github.io/punjab-agro-hydrology-monitor/)
 
 [![Punjab Agro-Hydrology Monitor Preview](figures/app_preview.png)](https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology)
 
