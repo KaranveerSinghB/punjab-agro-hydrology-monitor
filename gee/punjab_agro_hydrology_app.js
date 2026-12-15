@@ -284,3 +284,68 @@ Export.table.toDrive({
   folder: exportFolder,
   fileFormat: 'CSV'
 });
+// =========================================================================
+// DISTRICT-LEVEL POLICY TARGETING EXPORT (FAO/GAUL level2)
+// Computes multi-year mean MODIS ET, cumulative FIRMS fires, and GRACE trend
+// =========================================================================
+
+var startDate = '2010-01-01';
+var endDate = '2025-12-31';
+var exportFolder = 'Punjab_Agro_Hydrology_Exports';
+
+var punjabDistricts = ee.FeatureCollection('FAO/GAUL/2015/level2')
+  .filter(ee.Filter.eq('ADM1_NAME', 'Punjab'))
+  .filter(ee.Filter.eq('ADM0_NAME', 'India'));
+
+// 1. Mean 8-day MODIS Evapotranspiration (mm)
+var meanET = ee.ImageCollection('MODIS/061/MOD16A2')
+  .filterBounds(punjabDistricts)
+  .filterDate(startDate, endDate)
+  .select('ET')
+  .mean()
+  .multiply(0.1);
+
+// 2. Cumulative FIRMS Active Fires (2010-2025)
+var totalFires = ee.ImageCollection('FIRMS')
+  .filterBounds(punjabDistricts)
+  .filterDate(startDate, endDate)
+  .select('T21')
+  .count();
+
+// 3. Post-2017 vs Pre-2017 GRACE Shift (cm)
+var gracePre = ee.ImageCollection('NASA/GRACE/MASS_GRIDS_V04/MASCON_CRI')
+  .filterDate('2010-01-01', '2017-06-30')
+  .select('lwe_thickness')
+  .mean();
+
+var gracePost = ee.ImageCollection('NASA/GRACE/MASS_GRIDS_V04/MASCON_CRI')
+  .filterDate('2018-06-01', '2025-12-31')
+  .select('lwe_thickness')
+  .mean();
+
+var graceShift = gracePost.subtract(gracePre).rename('GRACE_Shift_cm');
+
+// Combine bands and reduce by district
+var combinedStack = meanET.rename('Mean_ET_mm')
+  .addBands(totalFires.rename('Total_FIRMS_Fires'))
+  .addBands(graceShift);
+
+var districtStats = combinedStack.reduceRegions({
+  collection: punjabDistricts,
+  reducer: ee.Reducer.mean(),
+  scale: 1000
+}).map(function(feat) {
+  return ee.Feature(null, {
+    'District': feat.get('ADM2_NAME'),
+    'Mean_ET_mm': feat.get('Mean_ET_mm'),
+    'Total_FIRMS_Fires': feat.get('Total_FIRMS_Fires'),
+    'GRACE_Shift_cm': feat.get('GRACE_Shift_cm')
+  });
+});
+
+Export.table.toDrive({
+  collection: districtStats,
+  description: 'Punjab_District_Policy_Metrics_2010_2025',
+  folder: exportFolder,
+  fileFormat: 'CSV'
+});
