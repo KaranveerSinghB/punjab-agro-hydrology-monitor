@@ -40,3 +40,22 @@ GRACE / GRACE-FO: GRACE land data are available at https://grace.jpl.nasa.gov, s
 MODIS & FIRMS: NASA LP DAAC (MOD16A2, MOD13Q1, MCD19A2) and NASA LANCE FIRMS.
 
 Precipitation: Funk et al., The Climate Hazards Infrared Precipitation with Stations—a new environmental record for monitoring extremes, Scientific Data (UCSB CHIRPS).
+
+
+## Quantitative Highlights (2010–2025 Data + 2026–2030 Projections)
+
+| Module | Headline Result | Key Detail |
+| :--- | :--- | :--- |
+| **Segmented GRACE Regression** | `-2.51` to `-2.33 cm/yr` | Break `p = 0.7990`, Adj. `R² = 0.933` (chronic structural drain) |
+| **5-Year Forecast (Dec 2030)** | `-75.5 cm` `[-95.11, -55.88]` | 2022–2025 validation RMSE: `9.30 cm` (`SARIMAX`) vs `7.51 cm` (linear) |
+| **22-District Index** | `ρ = 0.998` / `0.971` | Equal vs. PCA / Entropy rank stability |
+| **Optimal Scenario (20.5 BCM + EU/US Trade)** | `5.77 BCM/yr` saved | `75.2%` of deficit closed; MC 90% CI `[4.4, 7.1]` BCM/yr |
+| **Fiscal, Carbon & Depth Penalty** | `₹676.1 Cr` power + `₹818.0 Cr` CO₂e | `+5m` water table drop adds `+₹549.7 Cr/yr` pumping cost |
+| **Macro Agri-GVA & BPL Labor** | `+₹8,234.0 Cr` GSDP lift | `+₹2,394.1 Cr` wage bill (~`997,537` BPL HH equiv.) |
+
+### Generated Figures
+- `figures/fig1_systems_synthesis.png` — HAC-robust structural trend & subsidy reallocation
+- `figures/fig2_forecast_counterfactual.png` — 1/3/5-yr forecast, counterfactuals & `ΔRain × ΔTemp` stress grid
+- `figures/fig3_crop_trade_pareto.png` — Crop × Global Irrigation Pareto frontier & Monte Carlo uncertainty
+- `figures/fig4_district_index.png` — 22-district sustainability index with weighting sensitivity bars
+- `figures/fig5_india_crop_allocation.png` — All-India agro-climatic crop relocation matrix
