@@ -378,231 +378,231 @@
       "annual_rain_mm": 1337.02,
       "kharif_temp_c": 28.35,
       "grace_shift_cm": -7.72,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Chhattisgarh",
       "annual_rain_mm": 1422.06,
       "kharif_temp_c": 26.32,
       "grace_shift_cm": 5.06,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Jharkhand",
       "annual_rain_mm": 1384.61,
       "kharif_temp_c": 26.84,
       "grace_shift_cm": 1.0,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Madhya Pradesh",
       "annual_rain_mm": 1204.21,
       "kharif_temp_c": 26.95,
       "grace_shift_cm": 2.89,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Uttar Pradesh",
       "annual_rain_mm": 1087.12,
       "kharif_temp_c": 28.67,
       "grace_shift_cm": -18.64,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Water-Saving Transition (Short Paddy / Maize / Pulses)"
     },
     {
       "state": "Uttarakhand",
       "annual_rain_mm": 1410.55,
       "kharif_temp_c": 16.72,
       "grace_shift_cm": -80.16,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Hill Horticulture / Temperate Crops"
     },
     {
       "state": "Andaman and Nicobar",
       "annual_rain_mm": 2957.72,
       "kharif_temp_c": 27.03,
       "grace_shift_cm": 7.57,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Andhra Pradesh",
       "annual_rain_mm": 1062.25,
       "kharif_temp_c": 27.29,
       "grace_shift_cm": 8.75,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Assam",
       "annual_rain_mm": 2333.77,
       "kharif_temp_c": 26.76,
       "grace_shift_cm": -9.71,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Delhi",
       "annual_rain_mm": 823.49,
       "kharif_temp_c": 29.07,
       "grace_shift_cm": -72.67,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Water-Saving Transition (Short Paddy / Maize / Pulses)"
     },
     {
       "state": "Goa",
       "annual_rain_mm": 3047.19,
       "kharif_temp_c": 25.05,
       "grace_shift_cm": 7.13,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Gujarat",
       "annual_rain_mm": 887.85,
       "kharif_temp_c": 28.38,
       "grace_shift_cm": 2.56,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Drought-Resilient (Millets / Pulses / Oilseeds)"
     },
     {
       "state": "Haryana",
       "annual_rain_mm": 752.87,
       "kharif_temp_c": 29.33,
       "grace_shift_cm": -52.32,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Water-Saving Transition (Short Paddy / Maize / Pulses)"
     },
     {
       "state": "Himachal Pradesh",
       "annual_rain_mm": 1137.02,
       "kharif_temp_c": 11.55,
       "grace_shift_cm": -40.59,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Hill Horticulture / Temperate Crops"
     },
     {
       "state": "Karnataka",
       "annual_rain_mm": 1189.87,
       "kharif_temp_c": 24.15,
       "grace_shift_cm": 12.63,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Kerala",
       "annual_rain_mm": 2840.77,
       "kharif_temp_c": 24.01,
       "grace_shift_cm": 8.1,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Maharashtra",
       "annual_rain_mm": 1188.69,
       "kharif_temp_c": 25.85,
       "grace_shift_cm": 9.87,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Manipur",
       "annual_rain_mm": 1720.58,
       "kharif_temp_c": 22.53,
       "grace_shift_cm": -0.98,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Meghalaya",
       "annual_rain_mm": 2955.2,
       "kharif_temp_c": 24.04,
       "grace_shift_cm": -5.78,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Mizoram",
       "annual_rain_mm": 2373.83,
       "kharif_temp_c": 23.9,
       "grace_shift_cm": -0.34,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Nagaland",
       "annual_rain_mm": 1997.99,
       "kharif_temp_c": 22.73,
       "grace_shift_cm": -6.92,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Orissa",
       "annual_rain_mm": 1501.66,
       "kharif_temp_c": 26.71,
       "grace_shift_cm": 4.26,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Punjab",
       "annual_rain_mm": 817.83,
       "kharif_temp_c": 29.06,
       "grace_shift_cm": -43.02,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Water-Saving Transition (Short Paddy / Maize / Pulses)"
     },
     {
       "state": "Rajasthan",
       "annual_rain_mm": 618.7,
       "kharif_temp_c": 29.7,
       "grace_shift_cm": -23.15,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Water-Saving Transition (Short Paddy / Maize / Pulses)"
     },
     {
       "state": "Sikkim",
       "annual_rain_mm": 1217.0,
       "kharif_temp_c": 9.8,
       "grace_shift_cm": -21.47,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Hill Horticulture / Temperate Crops"
     },
     {
       "state": "Tamil Nadu",
       "annual_rain_mm": 1245.39,
       "kharif_temp_c": 27.33,
       "grace_shift_cm": 11.03,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Tripura",
       "annual_rain_mm": 2904.94,
       "kharif_temp_c": 26.96,
       "grace_shift_cm": 9.58,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "West Bengal",
       "annual_rain_mm": 1865.81,
       "kharif_temp_c": 27.71,
       "grace_shift_cm": -4.05,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Arunachal Pradesh",
       "annual_rain_mm": 2577.56,
       "kharif_temp_c": 22.13,
       "grace_shift_cm": -9.25,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Chandigarh",
       "annual_rain_mm": 1136.73,
       "kharif_temp_c": 27.64,
       "grace_shift_cm": -47.25,
-      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+      "recommended_strategy": "Water-Saving Transition (Short Paddy / Maize / Pulses)"
     },
     {
       "state": "Dadra and Nagar Haveli",
       "annual_rain_mm": 2178.37,
       "kharif_temp_c": 26.38,
       "grace_shift_cm": 10.19,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     },
     {
       "state": "Daman and Diu",
       "annual_rain_mm": 1005.68,
       "kharif_temp_c": 27.54,
       "grace_shift_cm": 11.38,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Diversified Commercial (Cotton / Soybean / Drip)"
     },
     {
       "state": "Puducherry",
       "annual_rain_mm": 1911.82,
       "kharif_temp_c": 28.27,
       "grace_shift_cm": 14.29,
-      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+      "recommended_strategy": "Eastern Paddy Relocation Hub (High-Recharge)"
     }
   ]
 }
