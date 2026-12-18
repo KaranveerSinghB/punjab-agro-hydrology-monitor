@@ -1,0 +1,90 @@
+{
+  "validation_2022_2025": {
+    "sarimax_rmse_cm": 9.3,
+    "sarimax_mae_cm": 7.86,
+    "naive_linear_rmse_cm": 7.51
+  },
+  "forecasts": {
+    "1yr": {
+      "date": "2026-12-01",
+      "mean_lwe_cm": -66.24,
+      "ci95_low_cm": -81.29,
+      "ci95_high_cm": -51.19
+    },
+    "3yr": {
+      "date": "2028-12-01",
+      "mean_lwe_cm": -71.15,
+      "ci95_low_cm": -88.45,
+      "ci95_high_cm": -53.85
+    },
+    "5yr": {
+      "date": "2030-12-01",
+      "mean_lwe_cm": -75.5,
+      "ci95_low_cm": -95.11,
+      "ci95_high_cm": -55.88
+    }
+  },
+  "climate_stress_matrix_bcm": {
+    "temp_deltas_c": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "rain_deltas_pct": [
+      -20,
+      -10,
+      0,
+      10,
+      20
+    ],
+    "deficit_bcm": [
+      [
+        8.37,
+        8.02,
+        7.67,
+        7.32,
+        6.97
+      ],
+      [
+        9.09,
+        8.74,
+        8.39,
+        8.04,
+        7.69
+      ],
+      [
+        9.81,
+        9.46,
+        9.11,
+        8.76,
+        8.41
+      ],
+      [
+        10.53,
+        10.18,
+        9.83,
+        9.48,
+        9.13
+      ]
+    ]
+  },
+  "district_index": {
+    "spearman_equal_vs_pca": 0.998,
+    "spearman_equal_vs_entropy": 0.971,
+    "red_zone_districts": [
+      "Sangrur",
+      "Faridkot",
+      "Muktsar",
+      "Mansa",
+      "Bathinda"
+    ],
+    "top_sustainable_districts": [
+      "Rupnagar",
+      "Kapurthala",
+      "Amritsar",
+      "Hoshiarpur",
+      "Gurdaspur"
+    ]
+  }
+}
