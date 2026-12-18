@@ -1,0 +1,608 @@
+{
+  "hydrology_phase2": {
+    "validation_2022_2025": {
+      "sarimax_rmse_cm": 9.3,
+      "sarimax_mae_cm": 7.86,
+      "naive_linear_rmse_cm": 7.51
+    },
+    "forecasts": {
+      "1yr": {
+        "date": "2026-12-01",
+        "mean_lwe_cm": -66.24,
+        "ci95_low_cm": -81.29,
+        "ci95_high_cm": -51.19
+      },
+      "3yr": {
+        "date": "2028-12-01",
+        "mean_lwe_cm": -71.15,
+        "ci95_low_cm": -88.45,
+        "ci95_high_cm": -53.85
+      },
+      "5yr": {
+        "date": "2030-12-01",
+        "mean_lwe_cm": -75.5,
+        "ci95_low_cm": -95.11,
+        "ci95_high_cm": -55.88
+      }
+    },
+    "climate_stress_matrix_bcm": {
+      "temp_deltas_c": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rain_deltas_pct": [
+        -20,
+        -10,
+        0,
+        10,
+        20
+      ],
+      "deficit_bcm": [
+        [
+          8.37,
+          8.02,
+          7.67,
+          7.32,
+          6.97
+        ],
+        [
+          9.09,
+          8.74,
+          8.39,
+          8.04,
+          7.69
+        ],
+        [
+          9.81,
+          9.46,
+          9.11,
+          8.76,
+          8.41
+        ],
+        [
+          10.53,
+          10.18,
+          9.83,
+          9.48,
+          9.13
+        ]
+      ]
+    },
+    "district_index": {
+      "spearman_equal_vs_pca": 0.998,
+      "spearman_equal_vs_entropy": 0.971,
+      "red_zone_districts": [
+        "Sangrur",
+        "Faridkot",
+        "Muktsar",
+        "Mansa",
+        "Bathinda"
+      ],
+      "top_sustainable_districts": [
+        "Rupnagar",
+        "Kapurthala",
+        "Amritsar",
+        "Hoshiarpur",
+        "Gurdaspur"
+      ]
+    }
+  },
+  "punjab_opt_trade_20_5bcm": {
+    "water_saved_bcm": 5.77,
+    "deficit_closed_pct": 75.2,
+    "pspcl_power_saved_cr": 676.1,
+    "co2e_saved_mt": 5.84,
+    "carbon_credit_rev_cr": 818.0,
+    "delta_farm_profit_cr": 5312.3,
+    "delta_state_gsdp_cr": 8234.0,
+    "delta_rural_wage_bill_cr": 2394.1,
+    "bpl_hh_equivalent_lifted": 997537
+  },
+  "pumping_depth_penalty": {
+    "extra_subsidy_at_plus5m_cr": 549.7,
+    "extra_subsidy_at_plus10m_cr": 1099.4
+  },
+  "monte_carlo_1000": {
+    "water_saved_bcm_p05": 4.4,
+    "water_saved_bcm_p50": 5.78,
+    "water_saved_bcm_p95": 7.1,
+    "profit_cr_p05": 30503.4,
+    "profit_cr_p50": 32277.6,
+    "profit_cr_p95": 34105.2
+  },
+  "pareto_frontiers": {
+    "baseline_domestic": [
+      {
+        "water_cap_bcm": 18.6,
+        "water_saved_bcm": 7.67,
+        "profit_cr": 25170.2,
+        "wage_cr": 9039.8,
+        "ch4_mtco2e": 7.09
+      },
+      {
+        "water_cap_bcm": 19.3,
+        "water_saved_bcm": 6.97,
+        "profit_cr": 25613.4,
+        "wage_cr": 9095.3,
+        "ch4_mtco2e": 7.43
+      },
+      {
+        "water_cap_bcm": 19.99,
+        "water_saved_bcm": 6.28,
+        "profit_cr": 26056.6,
+        "wage_cr": 9150.7,
+        "ch4_mtco2e": 7.78
+      },
+      {
+        "water_cap_bcm": 20.69,
+        "water_saved_bcm": 5.58,
+        "profit_cr": 26499.7,
+        "wage_cr": 9206.1,
+        "ch4_mtco2e": 8.12
+      },
+      {
+        "water_cap_bcm": 21.39,
+        "water_saved_bcm": 4.88,
+        "profit_cr": 26665.5,
+        "wage_cr": 8987.0,
+        "ch4_mtco2e": 8.53
+      },
+      {
+        "water_cap_bcm": 22.09,
+        "water_saved_bcm": 4.18,
+        "profit_cr": 26791.6,
+        "wage_cr": 8728.8,
+        "ch4_mtco2e": 8.94
+      },
+      {
+        "water_cap_bcm": 22.78,
+        "water_saved_bcm": 3.49,
+        "profit_cr": 26886.4,
+        "wage_cr": 8544.1,
+        "ch4_mtco2e": 9.32
+      },
+      {
+        "water_cap_bcm": 23.48,
+        "water_saved_bcm": 2.95,
+        "profit_cr": 26943.1,
+        "wage_cr": 8440.1,
+        "ch4_mtco2e": 9.6
+      },
+      {
+        "water_cap_bcm": 24.18,
+        "water_saved_bcm": 2.95,
+        "profit_cr": 26943.1,
+        "wage_cr": 8440.1,
+        "ch4_mtco2e": 9.6
+      },
+      {
+        "water_cap_bcm": 24.88,
+        "water_saved_bcm": 2.95,
+        "profit_cr": 26943.1,
+        "wage_cr": 8440.1,
+        "ch4_mtco2e": 9.6
+      },
+      {
+        "water_cap_bcm": 25.57,
+        "water_saved_bcm": 2.95,
+        "profit_cr": 26943.1,
+        "wage_cr": 8440.1,
+        "ch4_mtco2e": 9.6
+      },
+      {
+        "water_cap_bcm": 26.27,
+        "water_saved_bcm": 2.95,
+        "profit_cr": 26943.1,
+        "wage_cr": 8440.1,
+        "ch4_mtco2e": 9.6
+      }
+    ],
+    "india_eu_us_trade_plus_bioeconomy": [
+      {
+        "water_cap_bcm": 18.6,
+        "water_saved_bcm": 7.67,
+        "profit_cr": 31882.3,
+        "wage_cr": 10085.1,
+        "ch4_mtco2e": 6.97
+      },
+      {
+        "water_cap_bcm": 19.3,
+        "water_saved_bcm": 6.97,
+        "profit_cr": 32250.1,
+        "wage_cr": 10142.2,
+        "ch4_mtco2e": 7.3
+      },
+      {
+        "water_cap_bcm": 19.99,
+        "water_saved_bcm": 6.28,
+        "profit_cr": 32253.1,
+        "wage_cr": 10212.6,
+        "ch4_mtco2e": 7.59
+      },
+      {
+        "water_cap_bcm": 20.69,
+        "water_saved_bcm": 5.58,
+        "profit_cr": 32256.2,
+        "wage_cr": 10283.0,
+        "ch4_mtco2e": 7.87
+      },
+      {
+        "water_cap_bcm": 21.39,
+        "water_saved_bcm": 4.88,
+        "profit_cr": 32259.2,
+        "wage_cr": 10353.4,
+        "ch4_mtco2e": 8.15
+      },
+      {
+        "water_cap_bcm": 22.09,
+        "water_saved_bcm": 4.18,
+        "profit_cr": 32262.3,
+        "wage_cr": 10423.8,
+        "ch4_mtco2e": 8.44
+      },
+      {
+        "water_cap_bcm": 22.78,
+        "water_saved_bcm": 3.67,
+        "profit_cr": 32264.5,
+        "wage_cr": 10475.8,
+        "ch4_mtco2e": 8.64
+      },
+      {
+        "water_cap_bcm": 23.48,
+        "water_saved_bcm": 3.67,
+        "profit_cr": 32264.5,
+        "wage_cr": 10475.8,
+        "ch4_mtco2e": 8.64
+      },
+      {
+        "water_cap_bcm": 24.18,
+        "water_saved_bcm": 3.67,
+        "profit_cr": 32264.5,
+        "wage_cr": 10475.8,
+        "ch4_mtco2e": 8.64
+      },
+      {
+        "water_cap_bcm": 24.88,
+        "water_saved_bcm": 3.67,
+        "profit_cr": 32264.5,
+        "wage_cr": 10475.8,
+        "ch4_mtco2e": 8.64
+      },
+      {
+        "water_cap_bcm": 25.57,
+        "water_saved_bcm": 3.67,
+        "profit_cr": 32264.5,
+        "wage_cr": 10475.8,
+        "ch4_mtco2e": 8.64
+      },
+      {
+        "water_cap_bcm": 26.27,
+        "water_saved_bcm": 3.67,
+        "profit_cr": 32264.5,
+        "wage_cr": 10475.8,
+        "ch4_mtco2e": 8.64
+      }
+    ],
+    "import_liberalization_stress_test": [
+      {
+        "water_cap_bcm": 18.6,
+        "water_saved_bcm": 7.67,
+        "profit_cr": 26281.2,
+        "wage_cr": 9068.0,
+        "ch4_mtco2e": 7.1
+      },
+      {
+        "water_cap_bcm": 19.3,
+        "water_saved_bcm": 6.97,
+        "profit_cr": 26924.0,
+        "wage_cr": 9123.4,
+        "ch4_mtco2e": 7.44
+      },
+      {
+        "water_cap_bcm": 19.99,
+        "water_saved_bcm": 6.28,
+        "profit_cr": 27566.7,
+        "wage_cr": 9178.8,
+        "ch4_mtco2e": 7.79
+      },
+      {
+        "water_cap_bcm": 20.69,
+        "water_saved_bcm": 5.58,
+        "profit_cr": 28209.4,
+        "wage_cr": 9234.2,
+        "ch4_mtco2e": 8.13
+      },
+      {
+        "water_cap_bcm": 21.39,
+        "water_saved_bcm": 4.88,
+        "profit_cr": 28363.2,
+        "wage_cr": 8985.6,
+        "ch4_mtco2e": 8.54
+      },
+      {
+        "water_cap_bcm": 22.09,
+        "water_saved_bcm": 4.18,
+        "profit_cr": 28501.7,
+        "wage_cr": 8727.3,
+        "ch4_mtco2e": 8.95
+      },
+      {
+        "water_cap_bcm": 22.78,
+        "water_saved_bcm": 3.49,
+        "profit_cr": 28640.2,
+        "wage_cr": 8469.1,
+        "ch4_mtco2e": 9.37
+      },
+      {
+        "water_cap_bcm": 23.48,
+        "water_saved_bcm": 3.35,
+        "profit_cr": 28662.6,
+        "wage_cr": 8428.6,
+        "ch4_mtco2e": 9.44
+      },
+      {
+        "water_cap_bcm": 24.18,
+        "water_saved_bcm": 3.35,
+        "profit_cr": 28662.6,
+        "wage_cr": 8428.6,
+        "ch4_mtco2e": 9.44
+      },
+      {
+        "water_cap_bcm": 24.88,
+        "water_saved_bcm": 3.35,
+        "profit_cr": 28662.6,
+        "wage_cr": 8428.6,
+        "ch4_mtco2e": 9.44
+      },
+      {
+        "water_cap_bcm": 25.57,
+        "water_saved_bcm": 3.35,
+        "profit_cr": 28662.6,
+        "wage_cr": 8428.6,
+        "ch4_mtco2e": 9.44
+      },
+      {
+        "water_cap_bcm": 26.27,
+        "water_saved_bcm": 3.35,
+        "profit_cr": 28662.6,
+        "wage_cr": 8428.6,
+        "ch4_mtco2e": 9.44
+      }
+    ]
+  },
+  "india_state_recommendations": [
+    {
+      "state": "Bihar",
+      "annual_rain_mm": 1337.02,
+      "kharif_temp_c": 28.35,
+      "grace_shift_cm": -7.72,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Chhattisgarh",
+      "annual_rain_mm": 1422.06,
+      "kharif_temp_c": 26.32,
+      "grace_shift_cm": 5.06,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Jharkhand",
+      "annual_rain_mm": 1384.61,
+      "kharif_temp_c": 26.84,
+      "grace_shift_cm": 1.0,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "annual_rain_mm": 1204.21,
+      "kharif_temp_c": 26.95,
+      "grace_shift_cm": 2.89,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Uttar Pradesh",
+      "annual_rain_mm": 1087.12,
+      "kharif_temp_c": 28.67,
+      "grace_shift_cm": -18.64,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Uttarakhand",
+      "annual_rain_mm": 1410.55,
+      "kharif_temp_c": 16.72,
+      "grace_shift_cm": -80.16,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Andaman and Nicobar",
+      "annual_rain_mm": 2957.72,
+      "kharif_temp_c": 27.03,
+      "grace_shift_cm": 7.57,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "annual_rain_mm": 1062.25,
+      "kharif_temp_c": 27.29,
+      "grace_shift_cm": 8.75,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Assam",
+      "annual_rain_mm": 2333.77,
+      "kharif_temp_c": 26.76,
+      "grace_shift_cm": -9.71,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Delhi",
+      "annual_rain_mm": 823.49,
+      "kharif_temp_c": 29.07,
+      "grace_shift_cm": -72.67,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Goa",
+      "annual_rain_mm": 3047.19,
+      "kharif_temp_c": 25.05,
+      "grace_shift_cm": 7.13,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Gujarat",
+      "annual_rain_mm": 887.85,
+      "kharif_temp_c": 28.38,
+      "grace_shift_cm": 2.56,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Haryana",
+      "annual_rain_mm": 752.87,
+      "kharif_temp_c": 29.33,
+      "grace_shift_cm": -52.32,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "annual_rain_mm": 1137.02,
+      "kharif_temp_c": 11.55,
+      "grace_shift_cm": -40.59,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Karnataka",
+      "annual_rain_mm": 1189.87,
+      "kharif_temp_c": 24.15,
+      "grace_shift_cm": 12.63,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Kerala",
+      "annual_rain_mm": 2840.77,
+      "kharif_temp_c": 24.01,
+      "grace_shift_cm": 8.1,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Maharashtra",
+      "annual_rain_mm": 1188.69,
+      "kharif_temp_c": 25.85,
+      "grace_shift_cm": 9.87,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Manipur",
+      "annual_rain_mm": 1720.58,
+      "kharif_temp_c": 22.53,
+      "grace_shift_cm": -0.98,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Meghalaya",
+      "annual_rain_mm": 2955.2,
+      "kharif_temp_c": 24.04,
+      "grace_shift_cm": -5.78,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Mizoram",
+      "annual_rain_mm": 2373.83,
+      "kharif_temp_c": 23.9,
+      "grace_shift_cm": -0.34,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Nagaland",
+      "annual_rain_mm": 1997.99,
+      "kharif_temp_c": 22.73,
+      "grace_shift_cm": -6.92,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Orissa",
+      "annual_rain_mm": 1501.66,
+      "kharif_temp_c": 26.71,
+      "grace_shift_cm": 4.26,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Punjab",
+      "annual_rain_mm": 817.83,
+      "kharif_temp_c": 29.06,
+      "grace_shift_cm": -43.02,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Rajasthan",
+      "annual_rain_mm": 618.7,
+      "kharif_temp_c": 29.7,
+      "grace_shift_cm": -23.15,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Sikkim",
+      "annual_rain_mm": 1217.0,
+      "kharif_temp_c": 9.8,
+      "grace_shift_cm": -21.47,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Tamil Nadu",
+      "annual_rain_mm": 1245.39,
+      "kharif_temp_c": 27.33,
+      "grace_shift_cm": 11.03,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Tripura",
+      "annual_rain_mm": 2904.94,
+      "kharif_temp_c": 26.96,
+      "grace_shift_cm": 9.58,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "West Bengal",
+      "annual_rain_mm": 1865.81,
+      "kharif_temp_c": 27.71,
+      "grace_shift_cm": -4.05,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "annual_rain_mm": 2577.56,
+      "kharif_temp_c": 22.13,
+      "grace_shift_cm": -9.25,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Chandigarh",
+      "annual_rain_mm": 1136.73,
+      "kharif_temp_c": 27.64,
+      "grace_shift_cm": -47.25,
+      "recommended_strategy": "Horticulture / Temperate Crops / Wheat"
+    },
+    {
+      "state": "Dadra and Nagar Haveli",
+      "annual_rain_mm": 2178.37,
+      "kharif_temp_c": 26.38,
+      "grace_shift_cm": 10.19,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Daman and Diu",
+      "annual_rain_mm": 1005.68,
+      "kharif_temp_c": 27.54,
+      "grace_shift_cm": 11.38,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    },
+    {
+      "state": "Puducherry",
+      "annual_rain_mm": 1911.82,
+      "kharif_temp_c": 28.27,
+      "grace_shift_cm": 14.29,
+      "recommended_strategy": "Paddy Hub (East/High-Recharge Relocation)"
+    }
+  ]
+}
