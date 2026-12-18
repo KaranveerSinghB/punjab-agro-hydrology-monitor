@@ -1,0 +1,227 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "pricing_season": "KMS 2026-27 / RMS 2027-28 (CACP & Ministry of Agriculture)",
+    "punjab_area_km2": 50362,
+    "punjab_kharif_arable_mha": 3.85,
+    "baseline_extraction_bcm": 26.27,
+    "sustainable_recharge_bcm": 18.60,
+    "annual_deficit_bcm": 7.67,
+    "pspcl_farm_power_subsidy_cr": 11249,
+    "power_tariff_shadow_inr_per_kwh": 6.45,
+    "grid_emission_factor_kg_co2_per_kwh": 0.72,
+    "avg_pumping_head_m": 28.0,
+    "pump_overall_efficiency": 0.42
+  },
+  "labor_and_poverty": {
+    "daily_wage_male_inr": 455,
+    "daily_wage_female_inr": 315,
+    "blended_rural_wage_inr": 410,
+    "marginal_farmer_debt_share": 0.462,
+    "large_farmer_debt_share": 0.024,
+    "annual_poverty_gap_per_bpl_hh_inr": 24000,
+    "agri_gva_rural_multiplier": 1.55,
+    "carbon_credit_price_inr_per_tco2e": 1400
+  },
+  "punjab_kharif_crops": {
+    "paddy_long_pusa44": {
+      "label": "Long-Duration Paddy (Pusa-44)",
+      "duration_days": 160,
+      "yield_qtl_per_ha": 71.0,
+      "msp_inr_per_qtl": 2441,
+      "cost_a2fl_inr_per_qtl": 1627,
+      "cost_c2_multiplier": 1.34,
+      "procurement_prob": 0.96,
+      "open_market_price_ratio": 0.94,
+      "price_volatility_cv": 0.04,
+      "water_duty_m3_per_ha": 11500,
+      "labor_days_per_ha": 52,
+      "residue_tonnes_per_ha": 6.5,
+      "ch4_tco2e_per_ha": 4.2,
+      "baseline_area_mha": 1.45,
+      "max_area_mha": 2.20
+    },
+    "paddy_short_pr126_drr100": {
+      "label": "Short-Duration / Genome-Edited Paddy (PR-126 / DRR-100)",
+      "duration_days": 100,
+      "yield_qtl_per_ha": 67.5,
+      "msp_inr_per_qtl": 2441,
+      "cost_a2fl_inr_per_qtl": 1560,
+      "cost_c2_multiplier": 1.33,
+      "procurement_prob": 0.96,
+      "open_market_price_ratio": 0.94,
+      "price_volatility_cv": 0.04,
+      "water_duty_m3_per_ha": 8400,
+      "labor_days_per_ha": 46,
+      "residue_tonnes_per_ha": 5.2,
+      "ch4_tco2e_per_ha": 3.1,
+      "baseline_area_mha": 1.65,
+      "max_area_mha": 2.40
+    },
+    "basmati_export": {
+      "label": "GI Export Basmati (PB-1509 / PB-1121)",
+      "duration_days": 120,
+      "yield_qtl_per_ha": 46.0,
+      "msp_inr_per_qtl": 3450,
+      "cost_a2fl_inr_per_qtl": 2150,
+      "cost_c2_multiplier": 1.32,
+      "procurement_prob": 0.15,
+      "open_market_price_ratio": 1.00,
+      "price_volatility_cv": 0.16,
+      "water_duty_m3_per_ha": 7800,
+      "labor_days_per_ha": 50,
+      "residue_tonnes_per_ha": 4.8,
+      "ch4_tco2e_per_ha": 2.9,
+      "baseline_area_mha": 0.55,
+      "max_area_mha": 0.95
+    },
+    "maize": {
+      "label": "Kharif Maize (Ethanol & Feed)",
+      "duration_days": 95,
+      "yield_qtl_per_ha": 48.0,
+      "msp_inr_per_qtl": 2410,
+      "cost_a2fl_inr_per_qtl": 1544,
+      "cost_c2_multiplier": 1.30,
+      "procurement_prob": 0.25,
+      "open_market_price_ratio": 0.88,
+      "price_volatility_cv": 0.14,
+      "water_duty_m3_per_ha": 3800,
+      "labor_days_per_ha": 44,
+      "residue_tonnes_per_ha": 0.0,
+      "ch4_tco2e_per_ha": 0.4,
+      "baseline_area_mha": 0.10,
+      "max_area_mha": 0.85
+    },
+    "cotton": {
+      "label": "Medium/Long-Staple Cotton",
+      "duration_days": 155,
+      "yield_qtl_per_ha": 20.5,
+      "msp_inr_per_qtl": 8267,
+      "cost_a2fl_inr_per_qtl": 5511,
+      "cost_c2_multiplier": 1.31,
+      "procurement_prob": 0.55,
+      "open_market_price_ratio": 0.94,
+      "price_volatility_cv": 0.15,
+      "water_duty_m3_per_ha": 4800,
+      "labor_days_per_ha": 88,
+      "residue_tonnes_per_ha": 0.0,
+      "ch4_tco2e_per_ha": 0.5,
+      "baseline_area_mha": 0.06,
+      "max_area_mha": 0.55
+    },
+    "pulses_moong_tur": {
+      "label": "Pulses (Moong / Tur under PM-AASHA)",
+      "duration_days": 85,
+      "yield_qtl_per_ha": 12.5,
+      "msp_inr_per_qtl": 8780,
+      "cost_a2fl_inr_per_qtl": 5438,
+      "cost_c2_multiplier": 1.30,
+      "procurement_prob": 0.40,
+      "open_market_price_ratio": 0.90,
+      "price_volatility_cv": 0.16,
+      "water_duty_m3_per_ha": 2400,
+      "labor_days_per_ha": 38,
+      "residue_tonnes_per_ha": 0.0,
+      "ch4_tco2e_per_ha": 0.2,
+      "baseline_area_mha": 0.02,
+      "max_area_mha": 0.45
+    },
+    "horticulture_veg": {
+      "label": "Horticulture & Processing Vegetables (Kinnow / Tomato / Chilli)",
+      "duration_days": 120,
+      "yield_qtl_per_ha": 180.0,
+      "msp_inr_per_qtl": 1250,
+      "cost_a2fl_inr_per_qtl": 740,
+      "cost_c2_multiplier": 1.28,
+      "procurement_prob": 0.10,
+      "open_market_price_ratio": 0.85,
+      "price_volatility_cv": 0.26,
+      "water_duty_m3_per_ha": 4200,
+      "labor_days_per_ha": 135,
+      "residue_tonnes_per_ha": 0.0,
+      "ch4_tco2e_per_ha": 0.3,
+      "baseline_area_mha": 0.02,
+      "max_area_mha": 0.35
+    }
+  },
+  "global_irrigation_practices": {
+    "conventional_flood": {
+      "water_multiplier": 1.00,
+      "yield_multiplier": 1.00,
+      "labor_multiplier": 1.00,
+      "ch4_multiplier": 1.00,
+      "annualized_cost_inr_per_ha": 0,
+      "eligible_crops": ["paddy_long_pusa44", "paddy_short_pr126_drr100", "basmati_export", "maize", "cotton", "pulses_moong_tur", "horticulture_veg"]
+    },
+    "awd_pani_pipe": {
+      "water_multiplier": 0.78,
+      "yield_multiplier": 0.99,
+      "labor_multiplier": 1.02,
+      "ch4_multiplier": 0.60,
+      "annualized_cost_inr_per_ha": 950,
+      "eligible_crops": ["paddy_long_pusa44", "paddy_short_pr126_drr100", "basmati_export"]
+    },
+    "laser_leveling_chc": {
+      "water_multiplier": 0.77,
+      "yield_multiplier": 1.06,
+      "labor_multiplier": 0.98,
+      "ch4_multiplier": 0.88,
+      "annualized_cost_inr_per_ha": 2400,
+      "eligible_crops": ["paddy_long_pusa44", "paddy_short_pr126_drr100", "basmati_export", "maize", "cotton", "pulses_moong_tur"]
+    },
+    "dsr_direct_seeded": {
+      "water_multiplier": 0.80,
+      "yield_multiplier": 0.97,
+      "labor_multiplier": 0.78,
+      "ch4_multiplier": 0.65,
+      "annualized_cost_inr_per_ha": 1500,
+      "eligible_crops": ["paddy_short_pr126_drr100", "basmati_export"]
+    },
+    "drip_fertigation": {
+      "water_multiplier": 0.52,
+      "yield_multiplier": 1.15,
+      "labor_multiplier": 0.92,
+      "ch4_multiplier": 0.75,
+      "annualized_cost_inr_per_ha": 14500,
+      "eligible_crops": ["maize", "cotton", "pulses_moong_tur", "horticulture_veg"]
+    }
+  },
+  "trade_and_industry_deals": {
+    "baseline_domestic": {
+      "description": "Current domestic mandi + limited cold chain",
+      "price_multipliers": {},
+      "cap_multipliers": {},
+      "straw_buyback_inr_per_tonne": 1200
+    },
+    "india_eu_us_trade_plus_bioeconomy": {
+      "description": "Dec 2026 India-EU FTA + India-US Interim Agreement + domestic CBG/ethanol/bio-tableware off-take (staples excluded from import concessions)",
+      "price_multipliers": {
+        "basmati_export": 1.12,
+        "cotton": 1.06,
+        "horticulture_veg": 1.15,
+        "maize": 1.05,
+        "pulses_moong_tur": 1.04
+      },
+      "cap_multipliers": {
+        "basmati_export": 1.25,
+        "horticulture_veg": 1.60,
+        "maize": 1.35,
+        "cotton": 1.25,
+        "pulses_moong_tur": 1.30
+      },
+      "straw_buyback_inr_per_tonne": 2200
+    },
+    "import_liberalization_stress_test": {
+      "description": "Counterfactual risk test if tariff walls on maize/pulses were lowered without domestic price cover",
+      "price_multipliers": {
+        "maize": 0.85,
+        "pulses_moong_tur": 0.88,
+        "basmati_export": 1.08
+      },
+      "cap_multipliers": {
+        "basmati_export": 1.15
+      },
+      "straw_buyback_inr_per_tonne": 1500
+    }
+  }
+}
