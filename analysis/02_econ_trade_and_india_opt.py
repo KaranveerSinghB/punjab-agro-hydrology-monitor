@@ -243,20 +243,34 @@ def recommend_crop(row):
 
 india["recommended_strategy"] = india.apply(recommend_crop, axis=1)
 india_sorted = india.sort_values("grace_shift_cm", ascending=True).head(18)
+exclude_uts = ["Delhi", "Chandigarh", "Daman and Diu", "Dadra and Nagar Haveli", "Lakshadweep", "Puducherry", "Andaman and Nicobar"]
+india_major = india[~india["state"].isin(exclude_uts)].sort_values("grace_shift_cm", ascending=True)
+plot_df = pd.concat([india_major.head(10), india_major.tail(8)]).drop_duplicates(subset=["state"]).sort_values("grace_shift_cm", ascending=True)
 
-fig, ax = plt.subplots(figsize=(10.5, 6.2), dpi=180)
-cols = [
-    "#c92a2a" if "Water-Saving" in s else "#2b8a3e" if "Paddy Hub" in s else "#e67700" if "Drought" in s else "#0b7285"
-    for s in india_sorted["recommended_strategy"]
-]
-ax.barh(india_sorted["state"], india_sorted["grace_shift_cm"], color=cols, alpha=0.85)
-for idx, (_, r) in enumerate(india_sorted.iterrows()):
-    x_txt = r["grace_shift_cm"] + (0.6 if r["grace_shift_cm"] >= 0 else -0.6)
-    ha = "left" if r["grace_shift_cm"] >= 0 else "right"
-    ax.text(x_txt, idx, r["recommended_strategy"].split("(")[0].strip(), va="center", ha=ha, fontsize=7.2, color="#111827")
-ax.axvline(0, color="#374151", lw=0.9)
-ax.set_xlabel("GRACE LWE Shift (2021–2025 vs. 2010–2014, cm)")
-ax.set_title("All-India Agro-Climatic Crop Relocation Matrix\n(Red = Over-Exploited Transition | Green = Eastern Paddy Relocation)", fontsize=10.5, fontweight="bold")
+fig, ax = plt.subplots(figsize=(11.5, 6.8), dpi=180)
+color_map = {
+    "Water-Saving Transition (Short Paddy / Maize / Pulses)": "#c92a2a",
+    "Eastern Paddy Relocation Hub (High-Recharge)": "#2b8a3e",
+    "Drought-Resilient (Millets / Pulses / Oilseeds)": "#e67700",
+    "Hill Horticulture / Temperate Crops": "#0b7285",
+    "Diversified Commercial (Cotton / Soybean / Drip)": "#5c7cfa",
+}
+cols = [color_map[s] for s in plot_df["recommended_strategy"]]
+ax.barh(plot_df["state"], plot_df["grace_shift_cm"], color=cols, alpha=0.88)
+
+ax.set_xlim(plot_df["grace_shift_cm"].min() - 12, plot_df["grace_shift_cm"].max() + 34)
+for idx, (_, r) in enumerate(plot_df.iterrows()):
+    short_lbl = r["recommended_strategy"].split("(")[0].strip()
+    if r["grace_shift_cm"] < -25:
+        ax.text(r["grace_shift_cm"] + 1.2, idx, short_lbl, va="center", ha="left", fontsize=7.8, color="white", fontweight="bold")
+    elif r["grace_shift_cm"] < 0:
+        ax.text(0.8, idx, short_lbl, va="center", ha="left", fontsize=7.6, color="#111827")
+    else:
+        ax.text(r["grace_shift_cm"] + 0.8, idx, short_lbl, va="center", ha="left", fontsize=7.6, color="#111827")
+
+ax.axvline(0, color="#374151", lw=1.0)
+ax.set_xlabel("GRACE LWE Shift (2021–2025 vs. 2010–2014, cm)", fontsize=10)
+ax.set_title("All-India Agro-Climatic Crop Relocation Matrix\n(Red = Over-Exploited Transition | Green = Eastern Paddy Relocation | Blue = Hill/Temperate)", fontsize=11, fontweight="bold")
 ax.grid(axis="x", alpha=0.25)
 plt.tight_layout()
 plt.savefig("figures/fig5_india_crop_allocation.png", bbox_inches="tight")
