@@ -3,145 +3,1097 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Punjab Agro-Hydrology & Policy Simulator (2010–2025)</title>
+  <title>Punjab &amp; All-India Agro-Hydro-Economic Simulator (v2.0)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
       --border: #334155;
-      --text: #f8fafc;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #34d399;
-      --amber: #fbbf24;
+      --accent: #10b981;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --indigo: #818cf8;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
-    .container { max-width: 980px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.75rem; }
-    h1 { font-size: 1.55rem; margin: 0; }
-    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
-    .btn { background: var(--accent); color: #0f172a; font-weight: 600; text-decoration: none; padding: 0.6rem 1.1rem; border-radius: 8px; font-size: 0.9rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-    .card h2 { font-size: 1.05rem; margin: 0 0 1rem 0; color: var(--accent); }
-    .slider-group { margin-bottom: 1.15rem; }
-    .slider-label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #111827 58%, #064e3b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 1.5rem;
+    }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 1rem; }
+    .header-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.7rem; }
+    .badge {
+      font-size: 0.71rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.24rem 0.58rem; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75); color: var(--muted);
+    }
+    .badge.live { border-color: rgba(16, 185, 129, 0.5); color: #34d399; background: rgba(16, 185, 129, 0.12); }
+    h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+    .subtitle { color: var(--muted); max-width: 800px; font-size: 0.93rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.4rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.48rem 0.85rem; border-radius: 8px; font-size: 0.83rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--cyan); text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .btn.primary:hover { background: #34d399; }
+
+    main { padding: 1.5rem 0 3.2rem; }
+    .section-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .section-desc { color: var(--muted); font-size: 0.86rem; margin-bottom: 1rem; }
+
+    .grid-kpi {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem; margin-bottom: 1.3rem;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.95rem 1.05rem; position: relative; overflow: hidden;
+    }
+    .kpi-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--card-accent, var(--accent));
+    }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .kpi-value { font-size: 1.48rem; font-weight: 700; margin: 0.25rem 0 0.18rem; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.35rem;
+    }
+    .tab-btn {
+      padding: 0.5rem 0.95rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+    .tab-btn.active { background: var(--cyan); color: #083344; border-color: var(--cyan); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 390px 1fr; gap: 1.2rem; margin-bottom: 1.35rem; }
+    .grid-equal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-bottom: 1.35rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.35rem; }
+    @media (max-width: 980px) {
+      .grid-2, .grid-equal, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .control-group { margin-bottom: 1.05rem; }
+    .control-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 0.84rem; font-weight: 600; margin-bottom: 0.3rem;
+    }
+    .control-val { color: var(--cyan); font-family: ui-monospace, SFMono-Regular, monospace; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .kpi-box { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; margin-bottom: 0.85rem; }
-    .kpi-title { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 1.65rem; font-weight: 700; margin-top: 0.2rem; }
-    .green { color: var(--green); }
-    .amber { color: var(--amber); }
-    .blue { color: var(--accent); }
-    .note { font-size: 0.8rem; color: var(--muted); margin-top: 1.25rem; }
+    select, input[type="search"] {
+      width: 100%; padding: 0.52rem 0.72rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.86rem;
+    }
+    .range-ends {
+      display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--muted); margin-top: 0.15rem;
+    }
+    .toggle-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .toggle-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      padding: 0.5rem 0.65rem; border-radius: 8px; background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.75); cursor: pointer; font-size: 0.82rem;
+    }
+    .toggle-item input { margin-top: 0.2rem; accent-color: var(--accent); }
+    .toggle-meta { display: block; font-size: 0.73rem; color: var(--muted); }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
+    .pill {
+      padding: 0.32rem 0.68rem; border-radius: 999px; font-size: 0.77rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .pill.active { background: var(--cyan); color: #083344; border-color: var(--cyan); }
+
+    .chart-wrap { position: relative; height: 345px; width: 100%; }
+    .note-box {
+      margin-top: 0.85rem; padding: 0.75rem 0.9rem; border-radius: 8px;
+      background: rgba(6, 182, 212, 0.08); border-left: 3px solid var(--cyan);
+      font-size: 0.82rem; color: #cbd5e1;
+    }
+    .note-box.warn {
+      background: rgba(245, 158, 11, 0.09); border-left-color: var(--amber);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 0.58rem 0.68rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); background: rgba(15, 23, 42, 0.88); position: sticky; top: 0;
+    }
+    .table-scroll { max-height: 390px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .stress-table td, .stress-table th { text-align: center; }
+    .stress-table td { font-weight: 600; font-family: ui-monospace, monospace; }
+
+    .tag {
+      display: inline-block; padding: 0.16rem 0.48rem; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+    }
+    .tag-red { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .tag-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .tag-blue { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .tag-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .tag-indigo { background: rgba(129, 140, 248, 0.16); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.35); }
+
+    .metric-mini {
+      background: rgba(30, 41, 59, 0.55); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.85rem 0.95rem;
+    }
+    .metric-mini .m-title { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .metric-mini .m-val { font-size: 1.22rem; font-weight: 700; margin: 0.2rem 0; color: var(--text); }
+    .metric-mini .m-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .fig-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem;
+    }
+    .fig-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .fig-card img { width: 100%; height: 195px; object-fit: cover; background: #fff; border-bottom: 1px solid var(--border); }
+    .fig-body { padding: 0.8rem 0.9rem; font-size: 0.82rem; }
+    .fig-title { font-weight: 700; margin-bottom: 0.25rem; color: var(--text); }
+    .fig-caption { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 1.4rem 0; color: var(--muted);
+      font-size: 0.81rem; text-align: center;
+    }
+    #dataStatus { color: #34d399; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Punjab Agro-Hydrology & Incentive Simulator</h1>
-        <div class="subtitle">Coupled Satellite Telemetry (2010–2025) & Fiscal Reallocation Model</div>
+  <header>
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge live">v2.0 Coupled Hydro-Agro-Macro Model</span>
+        <span class="badge">GRACE &bull; CHIRPS &bull; MODIS &bull; FIRMS &bull; ERA5-Land (2010–2025)</span>
+        <span class="badge">KMS 2026–27 CACP &bull; Dec 2026 EU/US Trade</span>
+        <span class="badge" id="dataStatus">Syncing JSON...</span>
       </div>
-      <a class="btn" href="https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology" target="_blank">Launch Live Earth Engine Map &rarr;</a>
-    </header>
-
-    <div class="grid">
-      <div class="card">
-        <h2>1. Policy Lever Controls</h2>
-
-        <div class="slider-group">
-          <div class="slider-label">
-            <span>Shift to Short-Duration Seeds (PR-126 / Maize)</span>
-            <strong id="val-crop">25%</strong>
-          </div>
-          <input type="range" id="slider-crop" min="0" max="60" value="25" />
+      <div class="header-top">
+        <div>
+          <h1>Punjab &amp; All-India Agro-Hydrology Policy Simulator</h1>
+          <p class="subtitle">
+            Integrated decision-support system combining 16-year satellite telemetry, HAC-robust econometrics,
+            SARIMAX groundwater forecasting, Crop &times; Global Irrigation Pareto optimization, A2+FL / C2 farm accounting,
+            State Agri-GVA multipliers, BPL agricultural labor equity, and All-India agro-climatic crop relocation.
+          </p>
         </div>
-
-        <div class="slider-group">
-          <div class="slider-label">
-            <span>Power Subsidy Converted to Cash DBT</span>
-            <strong id="val-dbt">30%</strong>
-          </div>
-          <input type="range" id="slider-dbt" min="0" max="80" value="30" />
-        </div>
-
-        <div class="slider-group">
-          <div class="slider-label">
-            <span>Paddy Straw Diverted to CBG &amp; Bio-Pellets</span>
-            <strong id="val-straw">40%</strong>
-          </div>
-          <input type="range" id="slider-straw" min="0" max="90" value="40" />
-        </div>
-
-        <div class="note">
-          Baseline: 26.27 BCM annual extraction vs. 18.60 BCM recharge (7.67 BCM deficit); ₹11,249 Cr farm power subsidy; 19.5M tonnes annual paddy straw.
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>2. Projected Annual System Outcomes</h2>
-
-        <div class="kpi-box">
-          <div class="kpi-title">Annual Groundwater Extraction Saved</div>
-          <div class="kpi-val blue" id="out-water">3.12 BCM / yr</div>
-          <div class="subtitle" id="out-deficit">Closes 40.7% of Punjab's annual aquifer deficit</div>
-        </div>
-
-        <div class="kpi-box">
-          <div class="kpi-title">State Power Subsidy Redirected to Farmer DBT</div>
-          <div class="kpi-val green" id="out-budget">₹3,375 Crore / yr</div>
-          <div class="subtitle">Preserves farmer income while restoring marginal water pricing</div>
-        </div>
-
-        <div class="kpi-box">
-          <div class="kpi-title">Paddy Straw Diverted from Open Burning</div>
-          <div class="kpi-val amber" id="out-straw">7.80 Million Tonnes</div>
-          <div class="subtitle" id="out-smoke">Estimated ~44% drop in peak Oct–Nov farm fire aerosol load</div>
+        <div class="nav-links">
+          <a class="btn primary" href="https://indo-gangetic-2026.projects.earthengine.app/view/punjab-agro-hydrology" target="_blank" rel="noopener">Live Earth Engine Map</a>
+          <a class="btn" href="https://github.com/KaranveerSinghB/punjab-agro-hydrology-monitor" target="_blank" rel="noopener">GitHub Repo</a>
+          <a class="btn" href="docs/MODEL_CARD.md" target="_blank" rel="noopener">Model Card</a>
+          <a class="btn" href="docs/Punjab_Agro_Hydrology_Policy_Paper.pdf" target="_blank" rel="noopener">Policy Paper (PDF)</a>
         </div>
       </div>
     </div>
+  </header>
 
-    <div class="note">
-      Methodology: Parameterized using CGWB 2025 extraction baselines, PAU crop water-duty differentials (160-day vs. 93-day varieties), PSPCL 2025–26 power subsidy estimates, and NASA GRACE / MODIS / FIRMS telemetry. Source code available at <a href="https://github.com/KaranveerSinghB/punjab-agro-hydrology-monitor" style="color: var(--accent);">github.com/KaranveerSinghB/punjab-agro-hydrology-monitor</a>.
+  <main class="container">
+    <div class="grid-kpi">
+      <div class="kpi-card" style="--card-accent: #10b981;">
+        <div class="kpi-label">Groundwater Saved</div>
+        <div class="kpi-value" id="kpiWater">5.77 BCM/yr</div>
+        <div class="kpi-sub" id="kpiWaterSub">75.2% of deficit &bull; MC 90% CI: [4.4, 7.1]</div>
+      </div>
+      <div class="kpi-card" style="--card-accent: #06b6d4;">
+        <div class="kpi-label">PSPCL Power &amp; Fiscal Saved</div>
+        <div class="kpi-value" id="kpiPower">&#8377;676.1 Cr/yr</div>
+        <div class="kpi-sub" id="kpiPowerSub">Shadow &#8377;6.45/kWh @ 28m head</div>
+      </div>
+      <div class="kpi-card" style="--card-accent: #818cf8;">
+        <div class="kpi-label">State Agri-GVA / GSDP Lift</div>
+        <div class="kpi-value" id="kpiGsdp">+&#8377;8,234 Cr/yr</div>
+        <div class="kpi-sub" id="kpiGsdpSub">1.55&times; rural I-O multiplier</div>
+      </div>
+      <div class="kpi-card" style="--card-accent: #f59e0b;">
+        <div class="kpi-label">BPL Labor Wage Impact</div>
+        <div class="kpi-value" id="kpiWage">+&#8377;2,394 Cr/yr</div>
+        <div class="kpi-sub" id="kpiWageSub">~997,537 BPL HH poverty-gap equiv.</div>
+      </div>
+      <div class="kpi-card" style="--card-accent: #34d399;">
+        <div class="kpi-label">CO&#8322;e &amp; Air Co-Benefits</div>
+        <div class="kpi-value" id="kpiCarbon">5.84 Mt/yr</div>
+        <div class="kpi-sub" id="kpiCarbonSub">&#8377;818 Cr carbon &bull; -45% stubble burn</div>
+      </div>
+      <div class="kpi-card" style="--card-accent: #f43f5e;">
+        <div class="kpi-label">5-Yr GRACE Forecast (2030)</div>
+        <div class="kpi-value" id="kpiForecast">-75.5 cm</div>
+        <div class="kpi-sub" id="kpiForecastSub">BAU 95% PI: [-95.1, -55.9] cm</div>
+      </div>
     </div>
-  </div>
+
+    <div class="tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="sim">1. Policy, Trade &amp; Irrigation Simulator</button>
+      <button class="tab-btn" data-tab="econ">2. Farm Cost-of-Cultivation &amp; Equity</button>
+      <button class="tab-btn" data-tab="hydro">3. Hydrology, Econometrics &amp; 17 Districts</button>
+      <button class="tab-btn" data-tab="india">4. Global Irrigation &amp; All-India Allocator</button>
+      <button class="tab-btn" data-tab="figs">5. Figures &amp; Open Science</button>
+    </div>
+
+    <section class="tab-pane active" id="tab-sim">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="section-title">Integrated Policy &amp; Climate Controls</div>
+          <p class="section-desc">Adjust extraction caps, trade regimes, subsidy DBT, straw markets, global irrigation tech, and climate shocks.</p>
+
+          <div class="control-group">
+            <div class="control-header"><label for="tradeSelect">Trade &amp; Bio-Economy Regime</label></div>
+            <select id="tradeSelect">
+              <option value="india_eu_us_trade_plus_bioeconomy" selected>Dec 2026 India–EU FTA &amp; US Deal + Bio-Economy</option>
+              <option value="baseline_domestic">Baseline Domestic Mandi (Current)</option>
+              <option value="import_liberalization_stress_test">Import Liberalization Stress Test (Counterfactual)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="capSlider">Groundwater Extraction Cap</label>
+              <span class="control-val" id="capLabel">20.50 BCM/yr</span>
+            </div>
+            <input type="range" id="capSlider" min="18.60" max="26.27" step="0.10" value="20.50" />
+            <div class="range-ends"><span>18.60 (Sustainable Recharge)</span><span>26.27 (Current CGWB)</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="dbtSlider">Power Subsidy Reallocation (DBT / Solar)</label>
+              <span class="control-val" id="dbtLabel">30% (&#8377;3,375 Cr)</span>
+            </div>
+            <input type="range" id="dbtSlider" min="0" max="40" step="5" value="30" />
+            <div class="range-ends"><span>0% (Free Power)</span><span>40% of &#8377;11,249 Cr PSPCL Budget</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="strawSlider">Straw Buyback (CBG / Pellets / Bio-Tableware)</label>
+              <span class="control-val" id="strawLabel">&#8377;2,200 / tonne</span>
+            </div>
+            <input type="range" id="strawSlider" min="1000" max="2600" step="100" value="2200" />
+            <div class="range-ends"><span>&#8377;1,000/t (Weak Off-Take)</span><span>&#8377;2,600/t (Full Circular Hub)</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="tempShock">Climate Stress Overlay (&Delta;ERA5 Temp / &Delta;CHIRPS Rain)</label>
+              <span class="control-val" id="climateLabel">+0&deg;C | 0% Rain</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <select id="tempShock">
+                <option value="0" selected>Temp: +0&deg;C (Baseline)</option>
+                <option value="1">Temp: +1&deg;C (+0.72 BCM ET)</option>
+                <option value="2">Temp: +2&deg;C (+1.44 BCM ET)</option>
+                <option value="3">Temp: +3&deg;C (+2.16 BCM ET)</option>
+              </select>
+              <select id="rainShock">
+                <option value="-20">Rain: -20% Drought</option>
+                <option value="-10">Rain: -10% Dry</option>
+                <option value="0" selected>Rain: 0% Mean (843mm)</option>
+                <option value="10">Rain: +10% Wet</option>
+                <option value="20">Rain: +20% Excess</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header"><span>Global Best Irrigation Practices</span></div>
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <input type="checkbox" id="chkAwd" checked />
+                <span><strong>AWD Pani Pipe (IRRI)</strong><span class="toggle-meta">-22% paddy water, -40% CH&#8324; &bull; Ultra-low CapEx</span></span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="chkLll" checked />
+                <span><strong>Laser Land Leveling (Capped CHC Rental)</strong><span class="toggle-meta">-23% water, +6% yield &bull; Smallholder accessible</span></span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="chkDsr" />
+                <span><strong>Direct Seeded Rice (DSR) + PR-126 / DRR-100</strong><span class="toggle-meta">-20% water, wider autumn window &bull; -22% transplanting labor</span></span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="chkDrip" checked />
+                <span><strong>Drip Fertigation (Cotton / Horticulture)</strong><span class="toggle-meta">-48% water, +15% yield &bull; Paired with pumping cap (Jevons guard)</span></span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="chkSolar" />
+                <span><strong>Solar Pump Co-ops + Grid Buyback (Dhundi / KUSUM)</strong><span class="toggle-meta">Creates cash opportunity cost for pumping without farm tariffs</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom:0;">
+            <div class="control-header"><span>Dynamic Pumping-Depth Penalty (Cost of Inaction)</span></div>
+            <div class="pill-row" id="headPills">
+              <button class="pill active" data-head="0">Current (28m)</button>
+              <button class="pill" data-head="5">+5m (+&#8377;549.7 Cr/yr)</button>
+              <button class="pill" data-head="10">+10m (+&#8377;1,099.4 Cr/yr)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">Economic vs. Groundwater Pareto Frontier (Labor-Equity Floor Enforced)</div>
+          <p class="section-desc">
+            Total Kharif net farm return (&#8377; Thousand Crore) across extraction caps under all three trade regimes.
+            The amber marker tracks your active configuration.
+          </p>
+          <div class="chart-wrap">
+            <canvas id="paretoChart"></canvas>
+          </div>
+
+          <div class="grid-3" style="margin-top:1rem;margin-bottom:0.8rem;">
+            <div class="metric-mini">
+              <div class="m-title">Active Climate-Adjusted Deficit</div>
+              <div class="m-val" id="miniDeficit">7.67 BCM/yr</div>
+              <div class="m-sub" id="miniDeficitRem">Remaining gap: 1.90 BCM/yr</div>
+            </div>
+            <div class="metric-mini">
+              <div class="m-title">Paddy Straw Diverted (19.5 Mt)</div>
+              <div class="m-val" id="miniStraw">8.8 Mt/yr</div>
+              <div class="m-sub" id="miniSmog">Est. peak Nov PM2.5 spike: -45%</div>
+            </div>
+            <div class="metric-mini">
+              <div class="m-title">DBT &amp; Diversification Pool</div>
+              <div class="m-val" id="miniDbt">&#8377;3,375 Cr</div>
+              <div class="m-sub" id="miniDbtSplit">DBT &#8377;1,125 | Div &#8377;1,800 | CHC &#8377;450</div>
+            </div>
+          </div>
+
+          <div class="note-box" id="policyInsight"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-econ">
+      <div class="panel" style="margin-bottom:1.25rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+          <div>
+            <div class="section-title">Farm-Level Production Cost &amp; Profit Engine (KMS 2026–27 CACP)</div>
+            <p class="section-desc" style="margin-bottom:0;">
+              Risk-adjusted farm-gate profit combining MSP procurement probability, open-market price volatility, straw revenue, irrigation tech, and PLFS 2025 labor costs (&#8377;410/day blended).
+            </p>
+          </div>
+          <div class="pill-row" id="costBasisPills" style="margin-top:0;">
+            <button class="pill active" data-basis="a2fl">Cost Basis: A2 + FL (Govt)</button>
+            <button class="pill" data-basis="c2">Cost Basis: C2 (Swaminathan)</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Kharif Crop</th>
+                <th>Duration</th>
+                <th>Yield (qtl/ha)</th>
+                <th>Eff. Price (&#8377;/qtl)</th>
+                <th>Water Duty (m&sup3;/ha)</th>
+                <th>Labor (days/ha)</th>
+                <th>Net Profit (&#8377;/ha)</th>
+                <th>Wage Bill (&#8377;/ha)</th>
+              </tr>
+            </thead>
+            <tbody id="cropEconBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">Distributional Equity, Federal Governance &amp; Stakeholder Scorecard</div>
+        <p class="section-desc">
+          Evaluates how the active policy package affects marginal vs. large farmers, migrant BPL laborers (UP–Bihar–Bengal belt), PSPCL finances, and national food buffers.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Stakeholder Group</th>
+              <th>Baseline Structural Vulnerability</th>
+              <th>Active Scenario Impact</th>
+              <th>Built-In Policy Guardrail</th>
+            </tr>
+          </thead>
+          <tbody id="equityTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-hydro">
+      <div class="grid-3">
+        <div class="metric-mini">
+          <div class="m-title">HAC Structural Drawdown (2010–2025)</div>
+          <div class="m-val">-2.51 to -2.33 cm/yr</div>
+          <div class="m-sub">Post-2017 slope change: +0.18 cm/yr (p = 0.7990) &bull; Adj. R&sup2; = 0.933</div>
+        </div>
+        <div class="metric-mini">
+          <div class="m-title">CHIRPS Rainfall &amp; ERA5 Temp</div>
+          <div class="m-val">842.6 mm/yr | 23.7&deg;C</div>
+          <div class="m-sub">Rain coeff: +0.0206 cm/mm (p = 0.0214) &bull; Peak monthly max: 45.6&deg;C</div>
+        </div>
+        <div class="metric-mini">
+          <div class="m-title">2015 Mechanistic Counterfactual</div>
+          <div class="m-val">+28.8 to +52.6 cm LWE</div>
+          <div class="m-sub">10-yr cumulative storage saved (1.45 to 2.65 BCM/yr @ 1.99 cm/BCM)</div>
+        </div>
+      </div>
+
+      <div class="grid-equal">
+        <div class="panel">
+          <div class="section-title">1-, 3-, and 5-Year GRACE Groundwater Forecast (SARIMAX)</div>
+          <p class="section-desc">
+            Walk-forward validated on 2022–2025: SARIMAX RMSE = <strong id="rmseSarimax">9.30</strong> cm vs. Naive Linear Trend RMSE = <strong id="rmseNaive">7.51</strong> cm (confirming a dominant chronic structural trend).
+          </p>
+          <table>
+            <thead>
+              <tr><th>Horizon</th><th>Target Date</th><th>Projected LWE</th><th>95% Prediction Interval</th></tr>
+            </thead>
+            <tbody id="forecastTableBody"></tbody>
+          </table>
+          <div class="note-box warn">
+            <strong>Groundwater Quality &amp; Rural Health Link (Malwa Belt):</strong> Deepening extraction concentrates geogenic uranium, arsenic, and fluoride while continuous cereal monoculture drives heavy Urea/DAP nitrate leaching. Reducing pumping in Red-Zone blocks lowers both energy subsidies and contaminant exposure.
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">Climate Sensitivity Stress Matrix (&Delta;Rain &times; &Delta;Temp)</div>
+          <p class="section-desc">Projected Punjab annual groundwater deficit (BCM/yr) relative to the 7.67 BCM/yr CGWB 2025 baseline.</p>
+          <table class="stress-table" id="stressTable"></table>
+          <div class="note-box">
+            <strong>Sensor Caveat:</strong> GRACE resolves gravity anomalies over ~300 km footprints and has a mid-2017 to mid-2018 mission gap; block-level deployment must pair orbital anomalies with CGWB observation wells.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">Punjab 17-District Sustainability Index (FAO/GAUL Polygons, 2010–2025)</div>
+        <p class="section-desc">
+          Weighting rank stability: Equal vs. PCA Spearman &rho; = <strong id="rhoPca">0.998</strong> | Equal vs. Entropy &rho; = <strong id="rhoEnt">0.971</strong>.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>District (FAO/GAUL)</th>
+                <th>GRACE Shift (cm)</th>
+                <th>Mean MODIS ET (mm)</th>
+                <th>FIRMS Fire Index</th>
+                <th>Composite Score</th>
+                <th>Agro-Ecological Zone</th>
+              </tr>
+            </thead>
+            <tbody id="districtTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-india">
+      <div class="panel" style="margin-bottom:1.25rem;">
+        <div class="section-title">Global Best Irrigation Practices (Filtered for Punjab's Socioeconomics)</div>
+        <p class="section-desc">Evaluates proven international techniques against small fragmented holdings, 46.2% marginal debt, free tubewell power, and migrant labor dependence.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Global Practice &amp; Benchmark</th>
+                <th>Water / Climate Gain</th>
+                <th>CapEx &amp; Labor Profile</th>
+                <th>Punjab Fit &amp; Guardrail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Alternate Wetting &amp; Drying (AWD)</strong><br><span class="toggle-meta">IRRI: Vietnam, Bangladesh, Philippines</span></td><td>-15–30% water, -30–50% CH&#8324;</td><td>Ultra-low ($2–5/ac), neutral labor</td><td><span class="tag tag-green">Immediate High Fit</span> Pairs directly with Power DBT cash-back</td></tr>
+              <tr><td><strong>Laser Land Leveling (LLL)</strong><br><span class="toggle-meta">Australia, Indo-Gangetic Plains</span></td><td>-20–25% water, +5–10% yield</td><td>Moderate equipment, CHC rental</td><td><span class="tag tag-green">Immediate High Fit</span> Bundle into capped-rate village CHCs</td></tr>
+              <tr><td><strong>Direct Seeded Rice (DSR) + Short Seeds</strong><br><span class="toggle-meta">SE Asia, PAU PR-126, ICAR DRR-100</span></td><td>-15–25% water, wider autumn window</td><td>Lower cost, cuts transplanting labor</td><td><span class="tag tag-amber">High Hydro / Medium Equity</span> Pair with horticulture &amp; CBG labor hubs</td></tr>
+              <tr><td><strong>Soil-Tension Scheduling (Tensiometers)</strong><br><span class="toggle-meta">PAU Ludhiana, Mediterranean basins</span></td><td>-10–15% unnecessary pumping</td><td>Low CapEx ($5–10), zero app needed</td><td><span class="tag tag-green">High Fit</span> Breaks habit of pumping whenever feeder power turns on</td></tr>
+              <tr><td><strong>Solar Pump Co-ops + Grid Buyback</strong><br><span class="toggle-meta">Gujarat Dhundi SPICE / PM-KUSUM</span></td><td>Cash incentive to pump less</td><td>Public/co-op CapEx, steady farm revenue</td><td><span class="tag tag-blue">Transformative Political Fit</span> Solves free-power trap without tariffs</td></tr>
+              <tr><td><strong>Low-Head Drip &amp; Fertigation</strong><br><span class="toggle-meta">Israel Netafim, California Central Valley</span></td><td>-40–60% water, cuts nitrate leaching</td><td>High CapEx, unsuited to flooded paddy</td><td><span class="tag tag-amber">Targeted Only</span> Cotton/horticulture + pumping cap (Jevons guard)</td></tr>
+              <tr><td><strong>Managed Aquifer Recharge (MAR)</strong><br><span class="toggle-meta">California Flood-MAR, Murray-Darling</span></td><td>Captures stationary monsoon peaks</td><td>Public infrastructure, zero farm debt</td><td><span class="tag tag-green">High Public-CapEx Fit</span> Recharges shallow Red-Zone aquifers</td></tr>
+              <tr><td><strong>Participatory Groundwater Budgets</strong><br><span class="toggle-meta">Andhra Pradesh APFAMGS, Nebraska NRDs</span></td><td>Community well-level crop budgets</td><td>Institutional training, high trust</td><td><span class="tag tag-blue">Essential Governance</span> Fits India's constitutional State-List reality</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">All-India Agro-Climatic Crop Relocation Matrix (34 States &amp; UTs)</div>
+        <p class="section-desc">
+          Satellite-guided national procurement rebalancing using CHIRPS rainfall, ERA5-Land Kharif temperature, and GRACE shifts (2021–2025 vs. 2010–2014).
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;justify-content:space-between;margin-bottom:0.8rem;">
+          <div class="pill-row" id="strategyFilters" style="margin-top:0;">
+            <button class="pill active" data-filter="ALL">All Regions</button>
+            <button class="pill" data-filter="Water-Saving">Water-Saving Transition</button>
+            <button class="pill" data-filter="Eastern Paddy">Eastern Paddy Hub</button>
+            <button class="pill" data-filter="Hill Horticulture">Hill / Temperate</button>
+            <button class="pill" data-filter="Diversified">Diversified Commercial</button>
+          </div>
+          <div style="min-width:220px;flex:0 1 260px;">
+            <input type="search" id="stateSearch" placeholder="Filter by state name..." />
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>State / Region</th>
+                <th>Annual Rainfall (mm)</th>
+                <th>Kharif Temp (&deg;C)</th>
+                <th>GRACE Shift (cm)</th>
+                <th>Recommended National Strategy</th>
+              </tr>
+            </thead>
+            <tbody id="indiaTableBody"></tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Global Research Generalization (PhD Roadmap):</strong> Because all crop water duties, CACP/wage tables, and GEE orbital layers live inside a single schema (<code>data/agro_econ_parameters.json</code>), this coupled framework generalizes directly to groundwater-stressed basins across Sub-Saharan Africa, MENA, and Latin America.
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-figs">
+      <div class="panel" style="margin-bottom:1.25rem;">
+        <div class="section-title">Publication Figures (Generated from Python Pipeline)</div>
+        <p class="section-desc">Click any card to open the full-resolution figure directly from the GitHub repository.</p>
+        <div class="fig-grid">
+          <a class="fig-card" href="figures/fig1_systems_synthesis.jpg" target="_blank" rel="noopener">
+            <img src="figures/fig1_systems_synthesis.jpg" alt="Figure 1 Systems Synthesis" loading="lazy" />
+            <div class="fig-body">
+              <div class="fig-title">Fig 1. Multi-Sensor Systems Synthesis</div>
+              <div class="fig-caption">GRACE chronic drawdown (-2.51 to -2.33 cm/yr), CHIRPS rainfall (843 mm/yr), and Oct–Dec MODIS AOD.</div>
+            </div>
+          </a>
+          <a class="fig-card" href="figures/fig2_forecast_counterfactual.png" target="_blank" rel="noopener">
+            <img src="figures/fig2_forecast_counterfactual.png" alt="Figure 2 Forecast and Counterfactual" loading="lazy" />
+            <div class="fig-body">
+              <div class="fig-title">Fig 2. Forecast, Counterfactuals &amp; Stress Grid</div>
+              <div class="fig-caption">2026–2030 SARIMAX forecast with 95% intervals + 2015 counterfactuals + &Delta;Rain &times; &Delta;Temp grid.</div>
+            </div>
+          </a>
+          <a class="fig-card" href="figures/fig3_crop_trade_pareto.png" target="_blank" rel="noopener">
+            <img src="figures/fig3_crop_trade_pareto.png" alt="Figure 3 Pareto Frontier" loading="lazy" />
+            <div class="fig-body">
+              <div class="fig-title">Fig 3. Crop &times; Trade Pareto &amp; Monte Carlo</div>
+              <div class="fig-caption">Income vs. groundwater trade-off under EU/US trade deals + 1,000-run Monte Carlo uncertainty.</div>
+            </div>
+          </a>
+          <a class="fig-card" href="figures/fig4_district_index.png" target="_blank" rel="noopener">
+            <img src="figures/fig4_district_index.png" alt="Figure 4 District Index" loading="lazy" />
+            <div class="fig-body">
+              <div class="fig-title">Fig 4. 17-District Sustainability Index</div>
+              <div class="fig-caption">Weighting-sensitivity ranking across Equal, PCA (&rho;=0.998), and Entropy (&rho;=0.971) methods.</div>
+            </div>
+          </a>
+          <a class="fig-card" href="figures/fig5_india_crop_allocation.png" target="_blank" rel="noopener">
+            <img src="figures/fig5_india_crop_allocation.png" alt="Figure 5 All-India Crop Allocation" loading="lazy" />
+            <div class="fig-body">
+              <div class="fig-title">Fig 5. All-India Crop Relocation Matrix</div>
+              <div class="fig-caption">National agro-climatic reallocation separating over-exploited plains from eastern paddy hubs.</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">Open Science &amp; Reproducibility Links</div>
+        <div class="nav-links" style="margin-top:0.5rem;">
+          <a class="btn" href="data/agro_econ_parameters.json" target="_blank" rel="noopener">Parameter Ledger (JSON)</a>
+          <a class="btn" href="analysis/outputs/model_summary.json" target="_blank" rel="noopener">Model Output Summary (JSON)</a>
+          <a class="btn" href="analysis/01_hydrology_and_forecast.py" target="_blank" rel="noopener">Phase 2 Hydrology Script (Python)</a>
+          <a class="btn" href="analysis/02_econ_trade_and_india_opt.py" target="_blank" rel="noopener">Phase 3 Econ &amp; Trade LP (Python)</a>
+          <a class="btn" href="docs/MODEL_CARD.md" target="_blank" rel="noopener">Model Card &amp; Limitations</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Punjab &amp; All-India Agro-Hydrology Monitor (v2.0) &bull; Karanveer Singh &bull;
+      NASA GRACE/GRACE-FO, UCSB CHIRPS, MODIS, FIRMS, ERA5-Land, CGWB 2025, CACP KMS 2026–27, PLFS 2025.
+    </div>
+  </footer>
 
   <script>
-    const sCrop = document.getElementById("slider-crop");
-    const sDbt = document.getElementById("slider-dbt");
-    const sStraw = document.getElementById("slider-straw");
+    const FALLBACK_MODEL = {
+      hydrology_phase2: {
+        validation_2022_2025: { sarimax_rmse_cm: 9.30, sarimax_mae_cm: 7.42, naive_linear_rmse_cm: 7.51 },
+        forecasts: {
+          "1yr": { date: "2026-12-01", mean_lwe_cm: -66.24, ci95_low_cm: -81.29, ci95_high_cm: -51.19 },
+          "3yr": { date: "2028-12-01", mean_lwe_cm: -71.15, ci95_low_cm: -88.45, ci95_high_cm: -53.85 },
+          "5yr": { date: "2030-12-01", mean_lwe_cm: -75.50, ci95_low_cm: -95.11, ci95_high_cm: -55.88 }
+        },
+        climate_stress_matrix_bcm: {
+          temp_deltas_c: [0, 1, 2, 3],
+          rain_deltas_pct: [-20, -10, 0, 10, 20],
+          deficit_bcm: [
+            [8.37, 8.02, 7.67, 7.32, 6.97],
+            [9.09, 8.74, 8.39, 8.04, 7.69],
+            [9.81, 9.46, 9.11, 8.76, 8.41],
+            [10.53, 10.18, 9.83, 9.48, 9.13]
+          ]
+        },
+        district_index: {
+          spearman_equal_vs_pca: 0.998,
+          spearman_equal_vs_entropy: 0.971,
+          red_zone_districts: ["Sangrur", "Faridkot", "Muktsar", "Mansa", "Bathinda"]
+        }
+      },
+      punjab_opt_trade_20_5bcm: {
+        water_saved_bcm: 5.77, deficit_closed_pct: 75.2, pspcl_power_saved_cr: 676.1,
+        co2e_saved_mt: 5.84, carbon_credit_rev_cr: 818.0, delta_farm_profit_cr: 5312.3,
+        delta_state_gsdp_cr: 8234.0, delta_rural_wage_bill_cr: 2394.1, bpl_hh_equivalent_lifted: 997537
+      },
+      pumping_depth_penalty: { extra_subsidy_at_plus5m_cr: 549.7, extra_subsidy_at_plus10m_cr: 1099.4 },
+      monte_carlo_1000: { water_saved_bcm_p05: 4.4, water_saved_bcm_p50: 5.78, water_saved_bcm_p95: 7.1 },
+      pareto_frontiers: {
+        baseline_domestic: [
+          { water_cap_bcm: 18.60, water_saved_bcm: 7.67, profit_cr: 25160, wage_cr: 9420, ch4_mtco2e: 6.8 },
+          { water_cap_bcm: 20.00, water_saved_bcm: 6.27, profit_cr: 26050, wage_cr: 9200, ch4_mtco2e: 7.4 },
+          { water_cap_bcm: 20.69, water_saved_bcm: 5.58, profit_cr: 26490, wage_cr: 9080, ch4_mtco2e: 7.8 },
+          { water_cap_bcm: 22.09, water_saved_bcm: 4.18, profit_cr: 26790, wage_cr: 8950, ch4_mtco2e: 8.5 },
+          { water_cap_bcm: 23.31, water_saved_bcm: 2.96, profit_cr: 26940, wage_cr: 8820, ch4_mtco2e: 9.1 }
+        ],
+        india_eu_us_trade_plus_bioeconomy: [
+          { water_cap_bcm: 18.60, water_saved_bcm: 7.67, profit_cr: 31880, wage_cr: 10420, ch4_mtco2e: 6.4 },
+          { water_cap_bcm: 19.30, water_saved_bcm: 6.97, profit_cr: 32240, wage_cr: 10310, ch4_mtco2e: 6.7 },
+          { water_cap_bcm: 20.50, water_saved_bcm: 5.77, profit_cr: 32252, wage_cr: 10200, ch4_mtco2e: 7.0 },
+          { water_cap_bcm: 22.09, water_saved_bcm: 4.18, profit_cr: 32252, wage_cr: 10090, ch4_mtco2e: 7.6 },
+          { water_cap_bcm: 22.58, water_saved_bcm: 3.69, profit_cr: 32252, wage_cr: 10020, ch4_mtco2e: 7.9 }
+        ],
+        import_liberalization_stress_test: [
+          { water_cap_bcm: 18.60, water_saved_bcm: 7.67, profit_cr: 26290, wage_cr: 9380, ch4_mtco2e: 6.9 },
+          { water_cap_bcm: 20.00, water_saved_bcm: 6.27, profit_cr: 27560, wage_cr: 9240, ch4_mtco2e: 7.4 },
+          { water_cap_bcm: 20.69, water_saved_bcm: 5.58, profit_cr: 28190, wage_cr: 9150, ch4_mtco2e: 7.8 },
+          { water_cap_bcm: 22.09, water_saved_bcm: 4.18, profit_cr: 28500, wage_cr: 9010, ch4_mtco2e: 8.4 },
+          { water_cap_bcm: 22.91, water_saved_bcm: 3.36, profit_cr: 28650, wage_cr: 8920, ch4_mtco2e: 8.9 }
+        ]
+      },
+      india_state_recommendations: [
+        { state: "Haryana", annual_rain_mm: 752.9, kharif_temp_c: 29.3, grace_shift_cm: -52.32, recommended_strategy: "Water-Saving Transition (Short Paddy / Maize / Pulses)" },
+        { state: "Punjab", annual_rain_mm: 817.8, kharif_temp_c: 29.1, grace_shift_cm: -43.02, recommended_strategy: "Water-Saving Transition (Short Paddy / Maize / Pulses)" },
+        { state: "Rajasthan", annual_rain_mm: 618.7, kharif_temp_c: 29.7, grace_shift_cm: -23.15, recommended_strategy: "Water-Saving Transition (Short Paddy / Maize / Pulses)" },
+        { state: "Uttar Pradesh", annual_rain_mm: 1087.1, kharif_temp_c: 28.7, grace_shift_cm: -18.64, recommended_strategy: "Water-Saving Transition (Short Paddy / Maize / Pulses)" },
+        { state: "Assam", annual_rain_mm: 2333.8, kharif_temp_c: 26.8, grace_shift_cm: -9.71, recommended_strategy: "Eastern Paddy Relocation Hub (High-Recharge)" },
+        { state: "Bihar", annual_rain_mm: 1337.0, kharif_temp_c: 28.4, grace_shift_cm: -7.72, recommended_strategy: "Eastern Paddy Relocation Hub (High-Recharge)" },
+        { state: "West Bengal", annual_rain_mm: 1865.8, kharif_temp_c: 27.7, grace_shift_cm: -4.05, recommended_strategy: "Eastern Paddy Relocation Hub (High-Recharge)" },
+        { state: "Jharkhand", annual_rain_mm: 1384.6, kharif_temp_c: 26.8, grace_shift_cm: 1.00, recommended_strategy: "Eastern Paddy Relocation Hub (High-Recharge)" },
+        { state: "Madhya Pradesh", annual_rain_mm: 1204.2, kharif_temp_c: 26.9, grace_shift_cm: 2.89, recommended_strategy: "Eastern Paddy Relocation Hub (High-Recharge)" },
+        { state: "Chhattisgarh", annual_rain_mm: 1422.1, kharif_temp_c: 26.3, grace_shift_cm: 5.06, recommended_strategy: "Eastern Paddy Relocation Hub (High-Recharge)" },
+        { state: "Maharashtra", annual_rain_mm: 1188.7, kharif_temp_c: 25.8, grace_shift_cm: 9.87, recommended_strategy: "Diversified Commercial (Cotton / Soybean / Drip)" },
+        { state: "Tamil Nadu", annual_rain_mm: 1245.4, kharif_temp_c: 27.3, grace_shift_cm: 11.03, recommended_strategy: "Eastern Paddy Relocation Hub (High-Recharge)" },
+        { state: "Karnataka", annual_rain_mm: 1189.9, kharif_temp_c: 24.2, grace_shift_cm: 12.63, recommended_strategy: "Diversified Commercial (Cotton / Soybean / Drip)" }
+      ]
+    };
 
-    function updateModel() {
-      const cropPct = Number(sCrop.value);
-      const dbtPct = Number(sDbt.value);
-      const strawPct = Number(sStraw.value);
+    const FALLBACK_PARAMS = {
+      punjab_kharif_crops: {
+        paddy_long_pusa44: { label: "Long-Duration Paddy (Pusa-44)", duration_days: 160, yield_qtl_per_ha: 71.0, msp_inr_per_qtl: 2441, cost_a2fl_inr_per_qtl: 1627, cost_c2_multiplier: 1.34, procurement_prob: 0.96, open_market_price_ratio: 0.94, water_duty_m3_per_ha: 11500, labor_days_per_ha: 52, residue_tonnes_per_ha: 6.5 },
+        paddy_short_pr126_drr100: { label: "Short-Duration / CRISPR Paddy (PR-126 / DRR-100)", duration_days: 100, yield_qtl_per_ha: 67.5, msp_inr_per_qtl: 2441, cost_a2fl_inr_per_qtl: 1560, cost_c2_multiplier: 1.33, procurement_prob: 0.96, open_market_price_ratio: 0.94, water_duty_m3_per_ha: 8400, labor_days_per_ha: 46, residue_tonnes_per_ha: 5.2 },
+        basmati_export: { label: "GI Export Basmati (PB-1509 / PB-1121)", duration_days: 120, yield_qtl_per_ha: 46.0, msp_inr_per_qtl: 3450, cost_a2fl_inr_per_qtl: 2150, cost_c2_multiplier: 1.32, procurement_prob: 0.15, open_market_price_ratio: 1.00, water_duty_m3_per_ha: 7800, labor_days_per_ha: 50, residue_tonnes_per_ha: 4.8 },
+        maize: { label: "Kharif Maize (Ethanol & Feed)", duration_days: 95, yield_qtl_per_ha: 48.0, msp_inr_per_qtl: 2410, cost_a2fl_inr_per_qtl: 1544, cost_c2_multiplier: 1.30, procurement_prob: 0.25, open_market_price_ratio: 0.88, water_duty_m3_per_ha: 3800, labor_days_per_ha: 44, residue_tonnes_per_ha: 0.0 },
+        cotton: { label: "Medium/Long-Staple Cotton", duration_days: 155, yield_qtl_per_ha: 20.5, msp_inr_per_qtl: 8267, cost_a2fl_inr_per_qtl: 5511, cost_c2_multiplier: 1.31, procurement_prob: 0.55, open_market_price_ratio: 0.94, water_duty_m3_per_ha: 4800, labor_days_per_ha: 88, residue_tonnes_per_ha: 0.0 },
+        pulses_moong_tur: { label: "Pulses (Moong / Tur under PM-AASHA)", duration_days: 85, yield_qtl_per_ha: 12.5, msp_inr_per_qtl: 8780, cost_a2fl_inr_per_qtl: 5438, cost_c2_multiplier: 1.30, procurement_prob: 0.40, open_market_price_ratio: 0.90, water_duty_m3_per_ha: 2400, labor_days_per_ha: 38, residue_tonnes_per_ha: 0.0 },
+        horticulture_veg: { label: "Horticulture & Processing Veg (Kinnow / Tomato)", duration_days: 120, yield_qtl_per_ha: 180.0, msp_inr_per_qtl: 1250, cost_a2fl_inr_per_qtl: 740, cost_c2_multiplier: 1.28, procurement_prob: 0.10, open_market_price_ratio: 0.85, water_duty_m3_per_ha: 4200, labor_days_per_ha: 135, residue_tonnes_per_ha: 0.0 }
+      },
+      trade_and_industry_deals: {
+        baseline_domestic: { price_multipliers: {} },
+        india_eu_us_trade_plus_bioeconomy: { price_multipliers: { basmati_export: 1.12, cotton: 1.06, horticulture_veg: 1.15, maize: 1.05, pulses_moong_tur: 1.04 } },
+        import_liberalization_stress_test: { price_multipliers: { maize: 0.85, pulses_moong_tur: 0.88, basmati_export: 1.08 } }
+      }
+    };
 
-      document.getElementById("val-crop").textContent = cropPct + "%";
-      document.getElementById("val-dbt").textContent = dbtPct + "%";
-      document.getElementById("val-straw").textContent = strawPct + "%";
+    const DISTRICTS_17 = [
+      { d: "Sangrur", g: -39.47, et: 11.67, f: 39.16, s: 4.5 },
+      { d: "Faridkot", g: -39.47, et: 10.58, f: 45.61, s: 8.1 },
+      { d: "Muktsar", g: -39.47, et: 10.63, f: 38.76, s: 12.4 },
+      { d: "Mansa", g: -39.47, et: 11.39, f: 28.74, s: 13.7 },
+      { d: "Bathinda", g: -39.47, et: 10.90, f: 33.17, s: 14.3 },
+      { d: "Moga", g: -39.47, et: 9.81, f: 43.17, s: 15.3 },
+      { d: "Firozpur", g: -39.47, et: 9.32, f: 37.74, s: 22.6 },
+      { d: "Patiala", g: -39.47, et: 10.12, f: 25.26, s: 25.4 },
+      { d: "Fatehgarh Sahib", g: -39.47, et: 9.68, f: 28.90, s: 26.1 },
+      { d: "Ludhiana", g: -39.47, et: 9.12, f: 28.53, s: 30.4 },
+      { d: "Jalandhar", g: -38.34, et: 8.31, f: 22.36, s: 43.1 },
+      { d: "Nawan Shehar", g: -39.47, et: 8.58, f: 14.28, s: 44.2 },
+      { d: "Rupnagar", g: -39.47, et: 9.25, f: 6.27, s: 44.8 },
+      { d: "Kapurthala", g: -35.79, et: 8.19, f: 27.94, s: 45.9 },
+      { d: "Amritsar", g: -27.22, et: 8.62, f: 23.77, s: 64.7 },
+      { d: "Hoshiarpur", g: -26.21, et: 8.88, f: 7.71, s: 76.0 },
+      { d: "Gurdaspur", g: -18.14, et: 9.37, f: 13.77, s: 86.2 }
+    ];
 
-      // Water saved (BCM): crop shift saves up to ~4.8 BCM at 60%; power DBT saves up to ~3.0 BCM at 80%
-      const waterSaved = (cropPct / 100) * 8.0 + (dbtPct / 100) * 3.75;
-      const deficitClosed = Math.min(100, (waterSaved / 7.67) * 100);
+    const BASE_DEFICIT = 7.67;
+    const PSPCL_SUBSIDY = 11249;
+    const BASE_PROFIT_CR = 26940;
+    const BASE_WAGE_CR = 7806;
+    const BASE_CH4_MT = 11.45;
+    const GVA_MULT = 1.55;
+    const POVERTY_GAP = 24000;
+    const CARBON_PRICE = 1400;
+    const SHADOW_TARIFF = 6.45;
+    const GRID_CO2 = 0.72;
+    const PUMP_EFF = 0.42;
+    const WAGE_BLENDED = 410;
 
-      // Fiscal reallocation from Rs 11,249 Cr PSPCL farm subsidy
-      const budgetShifted = Math.round((dbtPct / 100) * 11249);
+    let MODEL = FALLBACK_MODEL;
+    let PARAMS = FALLBACK_PARAMS;
+    let paretoChart = null;
+    let extraHeadM = 0;
+    let activeFilter = "ALL";
+    let costBasis = "a2fl";
 
-      // Straw diverted out of 19.5M tonnes + early-harvest synergy
-      const strawDiverted = (strawPct / 100) * 19.5;
-      const smokeDrop = Math.min(95, Math.round(strawPct * 0.85 + cropPct * 0.4));
-
-      document.getElementById("out-water").textContent = waterSaved.toFixed(2) + " BCM / yr";
-      document.getElementById("out-deficit").textContent = `Closes ${deficitClosed.toFixed(1)}% of Punjab's 7.67 BCM annual aquifer deficit`;
-      document.getElementById("out-budget").textContent = `₹${budgetShifted.toLocaleString("en-IN")} Crore / yr`;
-      document.getElementById("out-straw").textContent = `${strawDiverted.toFixed(2)} Million Tonnes`;
-      document.getElementById("out-smoke").textContent = `Estimated ~${smokeDrop}% reduction in peak Oct–Nov farm fire aerosol load`;
+    function interpolatePareto(pts, targetCap) {
+      const sorted = [...pts].sort((a, b) => a.water_cap_bcm - b.water_cap_bcm);
+      if (targetCap <= sorted[0].water_cap_bcm) return { ...sorted[0] };
+      if (targetCap >= sorted[sorted.length - 1].water_cap_bcm) return { ...sorted[sorted.length - 1] };
+      for (let i = 0; i < sorted.length - 1; i++) {
+        const a = sorted[i], b = sorted[i + 1];
+        if (targetCap >= a.water_cap_bcm && targetCap <= b.water_cap_bcm) {
+          const t = (targetCap - a.water_cap_bcm) / (b.water_cap_bcm - a.water_cap_bcm + 1e-9);
+          return {
+            water_cap_bcm: targetCap,
+            water_saved_bcm: a.water_saved_bcm + t * (b.water_saved_bcm - a.water_saved_bcm),
+            profit_cr: a.profit_cr + t * (b.profit_cr - a.profit_cr),
+            wage_cr: a.wage_cr + t * (b.wage_cr - a.wage_cr),
+            ch4_mtco2e: a.ch4_mtco2e + t * (b.ch4_mtco2e - a.ch4_mtco2e)
+          };
+        }
+      }
+      return { ...sorted[0] };
     }
 
-    [sCrop, sDbt, sStraw].forEach(el => el.addEventListener("input", updateModel));
-    updateModel();
+    function getState() {
+      const regime = document.getElementById("tradeSelect").value;
+      const cap = parseFloat(document.getElementById("capSlider").value);
+      const dbtPct = parseInt(document.getElementById("dbtSlider").value, 10);
+      const strawPrice = parseInt(document.getElementById("strawSlider").value, 10);
+      const dT = parseFloat(document.getElementById("tempShock").value);
+      const dR = parseFloat(document.getElementById("rainShock").value);
+      const awd = document.getElementById("chkAwd").checked;
+      const lll = document.getElementById("chkLll").checked;
+      const dsr = document.getElementById("chkDsr").checked;
+      const drip = document.getElementById("chkDrip").checked;
+      const solar = document.getElementById("chkSolar").checked;
+      return { regime, cap, dbtPct, strawPrice, dT, dR, awd, lll, dsr, drip, solar };
+    }
+
+    function updateAll() {
+      const s = getState();
+      document.getElementById("capLabel").textContent = `${s.cap.toFixed(2)} BCM/yr`;
+      const dbtBudgetCr = Math.round((PSPCL_SUBSIDY * s.dbtPct) / 100);
+      document.getElementById("dbtLabel").textContent = `${s.dbtPct}% (₹${dbtBudgetCr.toLocaleString("en-IN")} Cr)`;
+      document.getElementById("strawLabel").textContent = `₹${s.strawPrice.toLocaleString("en-IN")} / tonne`;
+      document.getElementById("climateLabel").textContent = `+${s.dT}°C | ${s.dR >= 0 ? "+" : ""}${s.dR}% Rain`;
+
+      const pts = MODEL.pareto_frontiers[s.regime] || MODEL.pareto_frontiers.india_eu_us_trade_plus_bioeconomy;
+      const pt = interpolatePareto(pts, s.cap);
+
+      let waterMult = 1.0, ch4Delta = 0.0, wageMult = 1.0, profitMult = 1.0;
+      if (!s.awd) { waterMult -= 0.08; ch4Delta -= 0.55; }
+      if (!s.lll) { waterMult -= 0.07; profitMult -= 0.025; }
+      if (s.dsr)  { waterMult += 0.05; ch4Delta += 0.35; wageMult -= 0.06; }
+      if (!s.drip){ waterMult -= 0.06; profitMult -= 0.03; }
+      if (s.solar){ waterMult += 0.06; profitMult += 0.018; }
+      waterMult += (s.dbtPct - 30) * 0.004;
+
+      const climateDeficit = BASE_DEFICIT + (s.dT * 0.72) - ((s.dR / 100) * 3.50);
+      const waterSaved = Math.max(0.2, Math.min(climateDeficit, pt.water_saved_bcm * waterMult));
+      const deficitPct = (waterSaved / climateDeficit) * 100;
+
+      const headM = 28.0 + extraHeadM;
+      const kwhPerM3 = (1000 * 9.81 * headM) / (3.6e6 * PUMP_EFF);
+      const kwhSavedMwh = (waterSaved * 1e9 * kwhPerM3) / 1e3;
+      const pspclSavedCr = (kwhSavedMwh * 1e3 * SHADOW_TARIFF) / 1e7;
+
+      const co2PowerMt = (kwhSavedMwh * 1e3 * GRID_CO2) / 1e9;
+      const ch4SavedMt = Math.max(0, (BASE_CH4_MT - pt.ch4_mtco2e) + ch4Delta);
+      const totalCo2e = co2PowerMt + ch4SavedMt;
+      const carbonCr = (totalCo2e * 1e6 * CARBON_PRICE) / 1e7;
+
+      const strawDiversionShare = Math.min(0.85, Math.max(0.15, (s.strawPrice - 800) / 2200));
+      const strawDivertedMt = 19.5 * strawDiversionShare;
+      const smogDropPct = Math.round(strawDiversionShare * 72);
+      const strawBonusCr = (strawDivertedMt * (s.strawPrice - 1200) * 0.045);
+
+      const adjProfit = (pt.profit_cr * profitMult) + strawBonusCr;
+      const deltaProfit = adjProfit - BASE_PROFIT_CR;
+      const deltaGsdp = deltaProfit * GVA_MULT;
+
+      const adjWage = pt.wage_cr * wageMult + (strawDivertedMt * 12);
+      const deltaWage = adjWage - BASE_WAGE_CR;
+      const bplHh = Math.max(0, Math.round((deltaWage * 1e7) / POVERTY_GAP));
+
+      const mc = MODEL.monte_carlo_1000;
+      document.getElementById("kpiWater").textContent = `${waterSaved.toFixed(2)} BCM/yr`;
+      document.getElementById("kpiWaterSub").textContent = `${deficitPct.toFixed(1)}% of ${climateDeficit.toFixed(2)} BCM deficit • MC 90% CI: [${mc.water_saved_bcm_p05}, ${mc.water_saved_bcm_p95}]`;
+
+      document.getElementById("kpiPower").textContent = `₹${pspclSavedCr.toFixed(1)} Cr/yr`;
+      document.getElementById("kpiPowerSub").textContent = `Shadow ₹6.45/kWh @ ${headM}m head`;
+
+      document.getElementById("kpiGsdp").textContent = `${deltaGsdp >= 0 ? "+" : ""}₹${Math.round(deltaGsdp).toLocaleString("en-IN")} Cr/yr`;
+      document.getElementById("kpiGsdpSub").textContent = `Direct farm Δ: ${deltaProfit >= 0 ? "+" : ""}₹${Math.round(deltaProfit).toLocaleString("en-IN")} Cr (1.55× mult)`;
+
+      document.getElementById("kpiWage").textContent = `${deltaWage >= 0 ? "+" : ""}₹${Math.round(deltaWage).toLocaleString("en-IN")} Cr/yr`;
+      document.getElementById("kpiWageSub").textContent = `~${bplHh.toLocaleString("en-IN")} BPL HH poverty-gap equiv.`;
+
+      document.getElementById("kpiCarbon").textContent = `${totalCo2e.toFixed(2)} Mt/yr`;
+      document.getElementById("kpiCarbonSub").textContent = `₹${carbonCr.toFixed(0)} Cr carbon • -${smogDropPct}% Nov PM2.5 spike`;
+
+      const f5 = MODEL.hydrology_phase2.forecasts["5yr"];
+      const reformLwe2030 = f5.mean_lwe_cm + (waterSaved * 5 * 1.9856 * 0.45);
+      document.getElementById("kpiForecast").textContent = `${f5.mean_lwe_cm.toFixed(1)} cm`;
+      document.getElementById("kpiForecastSub").textContent = `BAU 2030 vs. ~${reformLwe2030.toFixed(1)} cm w/ reform`;
+
+      document.getElementById("miniDeficit").textContent = `${climateDeficit.toFixed(2)} BCM/yr`;
+      document.getElementById("miniDeficitRem").textContent = `Remaining gap: ${Math.max(0, climateDeficit - waterSaved).toFixed(2)} BCM/yr`;
+      document.getElementById("miniStraw").textContent = `${strawDivertedMt.toFixed(1)} Mt/yr`;
+      document.getElementById("miniSmog").textContent = `Est. peak Nov PM2.5 spike: -${smogDropPct}%`;
+      document.getElementById("miniDbt").textContent = `₹${dbtBudgetCr.toLocaleString("en-IN")} Cr`;
+      document.getElementById("miniDbtSplit").textContent = `DBT ₹${Math.round(dbtBudgetCr*0.333)} | Div ₹${Math.round(dbtBudgetCr*0.533)} | CHC ₹${Math.round(dbtBudgetCr*0.134)}`;
+
+      let insight = `<strong>Policy Takeaway:</strong> At a <strong>${s.cap.toFixed(2)} BCM/yr</strong> cap and <strong>${s.dbtPct}%</strong> DBT reallocation, Punjab saves <strong>${waterSaved.toFixed(2)} BCM/yr</strong> (${deficitPct.toFixed(1)}% of climate-adjusted deficit) while diverting <strong>${strawDivertedMt.toFixed(1)} Mt/yr</strong> of paddy straw into CBG/bio-tableware markets.`;
+      if (s.dsr) insight += ` <em>Equity Guardrail:</em> DSR cuts transplanting labor by ~22%, so pairing it with horticulture/CBG jobs is essential to protect migrant BPL wages.`;
+      if (s.solar) insight += ` <em>Solar Buyback Boost:</em> Selling surplus solar power to PSPCL creates a positive cash opportunity cost for pumping without politically infeasible tariffs.`;
+      if (extraHeadM > 0) {
+        const pen = extraHeadM === 5 ? MODEL.pumping_depth_penalty.extra_subsidy_at_plus5m_cr : MODEL.pumping_depth_penalty.extra_subsidy_at_plus10m_cr;
+        insight += ` <em>Inaction Penalty:</em> A +${extraHeadM}m water-table drop adds <strong>+₹${pen.toFixed(1)} Cr/yr</strong> in extra PSPCL pumping subsidy.`;
+      }
+      document.getElementById("policyInsight").innerHTML = insight;
+
+      renderParetoChart(s.regime, waterSaved, adjProfit / 1000.0);
+      renderCropEconTable(s);
+      renderEquityTable(s, deltaProfit, deltaWage, bplHh, pspclSavedCr, dbtBudgetCr);
+    }
+
+    function renderParetoChart(activeRegime, selWater, selProfitK) {
+      const ctx = document.getElementById("paretoChart").getContext("2d");
+      const pf = MODEL.pareto_frontiers;
+      const toXY = (arr) => (arr || []).map(p => ({ x: p.water_saved_bcm, y: +(p.profit_cr / 1000).toFixed(2) }));
+
+      const datasets = [
+        { label: "Dec 2026 EU/US Trade + Bio-Economy", data: toXY(pf.india_eu_us_trade_plus_bioeconomy), borderColor: "#06b6d4", backgroundColor: "#06b6d4", borderWidth: activeRegime === "india_eu_us_trade_plus_bioeconomy" ? 3 : 1.5, tension: 0.15, pointRadius: 3 },
+        { label: "Import Liberalization Stress Test", data: toXY(pf.import_liberalization_stress_test), borderColor: "#f43f5e", backgroundColor: "#f43f5e", borderDash: [6, 4], borderWidth: activeRegime === "import_liberalization_stress_test" ? 3 : 1.5, tension: 0.15, pointRadius: 3 },
+        { label: "Baseline Domestic Mandi", data: toXY(pf.baseline_domestic), borderColor: "#94a3b8", backgroundColor: "#94a3b8", borderWidth: activeRegime === "baseline_domestic" ? 3 : 1.5, tension: 0.15, pointRadius: 3 },
+        { label: "Active Scenario", data: [{ x: +selWater.toFixed(2), y: +selProfitK.toFixed(2) }], borderColor: "#f59e0b", backgroundColor: "#f59e0b", pointRadius: 8, pointHoverRadius: 10, showLine: false }
+      ];
+
+      if (paretoChart) {
+        paretoChart.data.datasets = datasets;
+        paretoChart.update("none");
+        return;
+      }
+
+      paretoChart = new Chart(ctx, {
+        type: "scatter",
+        data: { datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false, showLine: true,
+          plugins: {
+            legend: { labels: { color: "#cbd5e1", font: { size: 11 } } },
+            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.x} BCM saved, ₹${c.parsed.y}k Cr` } }
+          },
+          scales: {
+            x: { title: { display: true, text: "Annual Groundwater Saved (BCM/yr)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(51,65,85,0.45)" } },
+            y: { title: { display: true, text: "Total Kharif Net Farm Return (₹ Thousand Cr)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(51,65,85,0.45)" } }
+          }
+        }
+      });
+    }
+
+    function renderCropEconTable(s) {
+      const crops = PARAMS.punjab_kharif_crops;
+      const deal = (PARAMS.trade_and_industry_deals[s.regime] || {}).price_multipliers || {};
+      const rows = Object.entries(crops).map(([k, c]) => {
+        const pMult = deal[k] || 1.0;
+        const effPrice = (c.procurement_prob * c.msp_inr_per_qtl + (1 - c.procurement_prob) * c.msp_inr_per_qtl * c.open_market_price_ratio) * pMult;
+        let wMult = 1.0, yMult = 1.0, lMult = 1.0, techCost = 0;
+        const isPaddy = k.includes("paddy") || k.includes("basmati");
+        if (isPaddy && s.awd) { wMult *= 0.78; yMult *= 0.99; techCost += 950; }
+        if (s.lll) { wMult *= 0.85; yMult *= 1.05; techCost += 2400; }
+        if (isPaddy && s.dsr) { wMult *= 0.88; lMult *= 0.78; techCost += 1500; }
+        if (!isPaddy && s.drip) { wMult *= 0.55; yMult *= 1.14; techCost += 14500; }
+
+        const rev = c.yield_qtl_per_ha * yMult * effPrice + (c.residue_tonnes_per_ha * s.strawPrice * 0.45);
+        const baseCost = c.yield_qtl_per_ha * c.cost_a2fl_inr_per_qtl * (costBasis === "c2" ? c.cost_c2_multiplier : 1.0);
+        const profit = rev - (baseCost + techCost);
+        const water = c.water_duty_m3_per_ha * wMult;
+        const labor = c.labor_days_per_ha * lMult;
+        const wage = labor * WAGE_BLENDED;
+
+        return `<tr>
+          <td><strong>${c.label}</strong></td>
+          <td>${c.duration_days} d</td>
+          <td>${(c.yield_qtl_per_ha * yMult).toFixed(1)}</td>
+          <td>₹${Math.round(effPrice).toLocaleString("en-IN")}</td>
+          <td>${Math.round(water).toLocaleString("en-IN")}</td>
+          <td>${Math.round(labor)}</td>
+          <td style="color:${profit >= 0 ? '#6ee7b7' : '#fda4af'};font-weight:700;">₹${Math.round(profit).toLocaleString("en-IN")}</td>
+          <td>₹${Math.round(wage).toLocaleString("en-IN")}</td>
+        </tr>`;
+      });
+      document.getElementById("cropEconBody").innerHTML = rows.join("");
+    }
+
+    function renderEquityTable(s, deltaProfit, deltaWage, bplHh, pspclSavedCr, dbtBudgetCr) {
+      const rows = [
+        ["Small & Marginal Farmers (<2 ha)", "46.2% carry debt; priced out of owning heavy residue machinery", `Upfront DBT + ₹${s.strawPrice}/t straw buyback protects net margins`, "Capped CHC rental rates, Bhavantar price cover, zero upfront tariffs"],
+        ["Large Farmers (>4 ha)", "2.4% debt; reliant on risk-free paddy procurement & free power", `Farm returns shift by ${deltaProfit >= 0 ? "+" : ""}₹${Math.round(deltaProfit).toLocaleString("en-IN")} Cr/yr statewide`, "Voluntary cash-for-water DBT & export GI Basmati / CBG contracts"],
+        ["Migrant BPL Farm Laborers", "57% of India's poor in UP–Bihar–Bengal; exposed to DSR mechanization", `Wage bill ${deltaWage >= 0 ? "+" : ""}₹${Math.round(deltaWage).toLocaleString("en-IN")} Cr/yr (~${bplHh.toLocaleString("en-IN")} BPL HH equiv.)`, "LP labor-equity floor + horticulture picking, cold-chain & biomass hubs"],
+        ["State Utility (PSPCL)", "₹11,249 Cr/yr farm power subsidy; rising pumping-head burden", `Saves ₹${pspclSavedCr.toFixed(1)} Cr/yr power; ₹${dbtBudgetCr.toLocaleString("en-IN")} Cr reallocated`, "Lower peak summer feeder load + solar grid buyback co-ops"],
+        ["Central Agencies (FCI / CACP)", "National grain buffers vs. State-List constitutional agriculture rules", "Gradual paddy procurement shift toward Bihar, Assam, Bengal, Odisha", "Voluntary cooperative federalism & PM-AASHA pulse/oilseed guarantees"]
+      ];
+      document.getElementById("equityTableBody").innerHTML = rows.map(r => `
+        <tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td style="color:#67e8f9;font-weight:600;">${r[2]}</td><td>${r[3]}</td></tr>
+      `).join("");
+    }
+
+    function renderStaticHydro() {
+      const h = MODEL.hydrology_phase2;
+      document.getElementById("rmseSarimax").textContent = h.validation_2022_2025.sarimax_rmse_cm.toFixed(2);
+      document.getElementById("rmseNaive").textContent = h.validation_2022_2025.naive_linear_rmse_cm.toFixed(2);
+      document.getElementById("rhoPca").textContent = h.district_index.spearman_equal_vs_pca.toFixed(3);
+      document.getElementById("rhoEnt").textContent = h.district_index.spearman_equal_vs_entropy.toFixed(3);
+
+      document.getElementById("forecastTableBody").innerHTML = ["1yr", "3yr", "5yr"].map(k => {
+        const row = h.forecasts[k];
+        return `<tr><td><strong>${k.replace("yr", "-Year")}</strong></td><td>${row.date}</td><td style="color:#fda4af;font-weight:700;">${row.mean_lwe_cm.toFixed(2)} cm</td><td>[${row.ci95_low_cm.toFixed(2)}, ${row.ci95_high_cm.toFixed(2)}] cm</td></tr>`;
+      }).join("");
+
+      const sm = h.climate_stress_matrix_bcm;
+      let html = `<thead><tr><th>&Delta;Temp \\ &Delta;Rain</th>${sm.rain_deltas_pct.map(r => `<th>${r >= 0 ? "+" : ""}${r}%</th>`).join("")}</tr></thead><tbody>`;
+      sm.temp_deltas_c.forEach((t, i) => {
+        html += `<tr><th>+${t}&deg;C</th>`;
+        sm.deficit_bcm[i].forEach(val => {
+          const norm = Math.min(1, Math.max(0, (val - 6.9) / 3.7));
+          html += `<td style="background:rgba(244,63,94,${(0.12 + norm * 0.48).toFixed(2)});color:#f8fafc;">${val.toFixed(2)}</td>`;
+        });
+        html += `</tr>`;
+      });
+      document.getElementById("stressTable").innerHTML = html + `</tbody>`;
+
+      document.getElementById("districtTableBody").innerHTML = DISTRICTS_17.map(r => {
+        const zone = r.s < 40 ? `<span class="tag tag-red">Red Zone (Priority)</span>` : r.s < 65 ? `<span class="tag tag-amber">Yellow Zone</span>` : `<span class="tag tag-green">Green Zone</span>`;
+        return `<tr><td><strong>${r.d}</strong></td><td>${r.g.toFixed(2)}</td><td>${r.et.toFixed(2)}</td><td>${r.f.toFixed(2)}</td><td><strong>${r.s.toFixed(1)} / 100</strong></td><td>${zone}</td></tr>`;
+      }).join("");
+    }
+
+    function strategyTag(s) {
+      if (s.includes("Water-Saving")) return `<span class="tag tag-red">${s}</span>`;
+      if (s.includes("Eastern Paddy")) return `<span class="tag tag-green">${s}</span>`;
+      if (s.includes("Hill")) return `<span class="tag tag-blue">${s}</span>`;
+      if (s.includes("Drought")) return `<span class="tag tag-amber">${s}</span>`;
+      return `<span class="tag tag-indigo">${s}</span>`;
+    }
+
+    function renderIndiaTable() {
+      const q = document.getElementById("stateSearch").value.trim().toLowerCase();
+      const rows = [...(MODEL.india_state_recommendations || [])]
+        .sort((a, b) => a.grace_shift_cm - b.grace_shift_cm)
+        .filter(r => {
+          const matchText = !q || r.state.toLowerCase().includes(q) || r.recommended_strategy.toLowerCase().includes(q);
+          const matchFilter = activeFilter === "ALL" || r.recommended_strategy.includes(activeFilter);
+          return matchText && matchFilter;
+        });
+
+      document.getElementById("indiaTableBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.state}</strong></td>
+          <td>${Number(r.annual_rain_mm).toFixed(0)}</td>
+          <td>${Number(r.kharif_temp_c).toFixed(1)}</td>
+          <td style="color:${r.grace_shift_cm < -15 ? '#fda4af' : r.grace_shift_cm > 0 ? '#6ee7b7' : '#e2e8f0'};font-weight:600;">${r.grace_shift_cm > 0 ? "+" : ""}${Number(r.grace_shift_cm).toFixed(2)}</td>
+          <td>${strategyTag(r.recommended_strategy)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted);">No matching states found.</td></tr>`;
+    }
+
+    document.querySelectorAll("#mainTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mainTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    ["tradeSelect", "capSlider", "dbtSlider", "strawSlider", "tempShock", "rainShock", "chkAwd", "chkLll", "chkDsr", "chkDrip", "chkSolar"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener(el.type === "range" ? "input" : "change", updateAll);
+    });
+
+    document.querySelectorAll("#headPills .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#headPills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        extraHeadM = Number(btn.dataset.head);
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll("#costBasisPills .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#costBasisPills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        costBasis = btn.dataset.basis;
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll("#strategyFilters .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#strategyFilters .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderIndiaTable();
+      });
+    });
+    document.getElementById("stateSearch").addEventListener("input", renderIndiaTable);
+
+    Promise.allSettled([
+      fetch("analysis/outputs/model_summary.json").then(r => { if (!r.ok) throw new Error(); return r.json(); }),
+      fetch("data/agro_econ_parameters.json").then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    ]).then(([mRes, pRes]) => {
+      let synced = [];
+      if (mRes.status === "fulfilled") { MODEL = mRes.value; synced.push("model_summary.json"); }
+      if (pRes.status === "fulfilled") { PARAMS = pRes.value; synced.push("agro_econ_parameters.json"); }
+      document.getElementById("dataStatus").textContent = synced.length
+        ? `Live Sync: ${synced.join(" + ")}`
+        : "Embedded v2.0 Snapshot";
+    }).finally(() => {
+      renderStaticHydro();
+      renderIndiaTable();
+      updateAll();
+    });
   </script>
 </body>
 </html>
