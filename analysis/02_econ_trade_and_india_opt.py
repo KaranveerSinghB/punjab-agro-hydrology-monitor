@@ -126,9 +126,7 @@ base_water_bcm = sum(crops[k]["baseline_area_mha"] * crops[k]["water_duty_m3_per
 base_wage_cr = sum(crops[k]["baseline_area_mha"] * crops[k]["labor_days_per_ha"] * WAGE_BLENDED * 0.1 for k in crops)
 base_ch4_mt = sum(crops[k]["baseline_area_mha"] * crops[k]["ch4_tco2e_per_ha"] for k in crops)
 
-# ------------------------------------------------------------------
 # 1. Pareto Frontier Across Trade Regimes
-# ------------------------------------------------------------------
 water_caps = np.linspace(18.60, 26.27, 12)
 pareto_results = {}
 for d_key in ["baseline_domestic", "india_eu_us_trade_plus_bioeconomy", "import_liberalization_stress_test"]:
@@ -170,9 +168,7 @@ kwh_per_m3_10m = (1000.0 * 9.81 * (HEAD_M + 10.0)) / (3.6e6 * PUMP_EFF)
 extra_cost_5m_cr = (BASE_EXTRACTION * 1e9 * (kwh_per_m3_5m - KWH_PER_M3) * SHADOW_INR_KWH) / 1e7
 extra_cost_10m_cr = (BASE_EXTRACTION * 1e9 * (kwh_per_m3_10m - KWH_PER_M3) * SHADOW_INR_KWH) / 1e7
 
-# ------------------------------------------------------------------
 # 2. 1,000-Run Monte Carlo Uncertainty
-# ------------------------------------------------------------------
 rng = np.random.default_rng(42)
 mc_profits, mc_waters = [], []
 base_x = opt_sol["x"]
@@ -226,26 +222,24 @@ plt.tight_layout()
 plt.savefig("figures/fig3_crop_trade_pareto.png", bbox_inches="tight")
 plt.close()
 
-# ------------------------------------------------------------------
 # 3. All-India State Agro-Climatic Crop Allocator
-# ------------------------------------------------------------------
 india = pd.read_csv("data/India_States_AgroClimate_2015_2025.csv").dropna()
 india["aridity_index"] = india["annual_rain_mm"] / (india["annual_et_mm"] + 1e-6)
 
 def recommend_crop(row):
-    ai = row["aridity_index"]
+    rain = row["annual_rain_mm"]
     gs = row["grace_shift_cm"]
     kt = row["kharif_temp_c"]
-    if gs < -15 and ai < 1.3:
-        return "Short-Duration Paddy/Maize/Pulses (Water-Saving)"
-    elif ai >= 1.8 and gs > -5:
-        return "Paddy Hub (East/High-Recharge Relocation)"
-    elif ai < 0.85 and kt > 27:
-        return "Millets / Pulses / Oilseeds (Drought-Resilient)"
-    elif 0.85 <= ai < 1.8 and kt >= 25:
-        return "Cotton / Soybean / Maize + Drip"
+    if gs <= -15.0 and kt >= 22.0:
+        return "Water-Saving Transition (Short Paddy / Maize / Pulses)"
+    elif rain >= 1200.0 and gs > -10.0 and kt >= 24.0:
+        return "Eastern Paddy Relocation Hub (High-Recharge)"
+    elif rain < 950.0 and kt >= 24.0:
+        return "Drought-Resilient (Millets / Pulses / Oilseeds)"
+    elif kt < 22.0:
+        return "Hill Horticulture / Temperate Crops"
     else:
-        return "Horticulture / Temperate Crops / Wheat"
+        return "Diversified Commercial (Cotton / Soybean / Drip)"
 
 india["recommended_strategy"] = india.apply(recommend_crop, axis=1)
 india_sorted = india.sort_values("grace_shift_cm", ascending=True).head(18)
